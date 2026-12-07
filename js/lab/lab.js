@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { createStage } from './stage.js';
 import { loadRobot } from './robot.js';
 import { createBlocks, removeBlocks, resetBlock, placeLabels, animateBlocks } from './blocks.js';
-import { createPads, setPad, pressPad, placePadLabels } from './pads.js';
+import { createPads, setPad, pressPad, lightPad, placePadLabels } from './pads.js';
 
 const HOVER_HEIGHT = 0.17;
 const PRESENT = new THREE.Vector3(0, 0.46, 0.46);      // where a held block is shown
@@ -127,9 +127,9 @@ export async function createLab({ canvas, labels }) {
     }
     function setHotPad(pad) {
         if (pad === hotPad) return;
-        if (hotPad) hotPad.label.classList.remove('is-hot');
+        if (hotPad) lightPad(hotPad, false);
         hotPad = pad;
-        if (hotPad) hotPad.label.classList.add('is-hot');
+        if (hotPad) lightPad(hotPad, true);
     }
     for (const pad of padList) {
         pad.label.addEventListener('pointerenter', () => setHotPad(pad));
@@ -164,8 +164,11 @@ export async function createLab({ canvas, labels }) {
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
     const hoverPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -HOVER_HEIGHT);
+    const pointerPx = { x: 0, y: 0 };
     function aim(e) {
         const r = canvas.getBoundingClientRect();
+        pointerPx.x = e.clientX - r.left;
+        pointerPx.y = e.clientY - r.top;
         ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
         raycaster.setFromCamera(ndc, camera);
     }
@@ -174,8 +177,18 @@ export async function createLab({ canvas, labels }) {
         return hit ? hit.object.userData.index : -1;
     }
     function padAt() {
-        const hit = raycaster.intersectObjects(padList.filter(p => p.mesh.visible).map(p => p.mesh), false)[0];
-        return hit ? pads[hit.object.userData.pad] : null;
+        const visible = padList.filter(p => p.mesh.visible);
+        const hit = raycaster.intersectObjects(visible.map(p => p.mesh), false)[0];
+        if (hit) return pads[hit.object.userData.pad];
+        // Pads are small on phones: a tap close to one counts as pressing it.
+        const v = new THREE.Vector3();
+        for (const pad of visible) {
+            v.copy(pad.mesh.position).project(camera);
+            const dx = (v.x * 0.5 + 0.5) * width - pointerPx.x;
+            const dy = (-v.y * 0.5 + 0.5) * height - pointerPx.y;
+            if (Math.hypot(dx, dy) < 30) return pad;
+        }
+        return null;
     }
     canvas.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;

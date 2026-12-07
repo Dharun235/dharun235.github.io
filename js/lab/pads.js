@@ -1,13 +1,13 @@
 // Control pads in front of the robot, inside the ring of parts: "Back" (one level up) and "Home" (the lab).
 // They are machined like the parts, with the word laser-etched on top, and the arm presses
-// them like a button. Each has an HTML label in its own layer, so it keeps its place in the
-// scene even where the part labels turn into a list (phones).
+// them like a button. The pad itself is the control: its button twin in the page is hidden
+// and only appears for keyboard users while it has focus.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const W = 0.11;
+const W = 0.13;
 const H = 0.016;
-const D = 0.07;
+const D = 0.075;
 const geometry = new RoundedBoxGeometry(W, H, D, 3, 0.005);
 const material = new THREE.MeshPhysicalMaterial({
     color: 0x2b2d31, metalness: 1, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.5
@@ -19,15 +19,15 @@ function etch(text) {
     canvas.height = 200;
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
-    ctx.font = "500 64px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.font = "600 78px 'JetBrains Mono', ui-monospace, Menlo, monospace";
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, 160, 104);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, D * 0.86), new THREE.MeshStandardMaterial({
-        map, color: 0xdfe2e5, roughness: 0.85, metalness: 0.2, transparent: true, opacity: 0.85,
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.92, D * 0.92), new THREE.MeshStandardMaterial({
+        map, color: 0xf0f2f4, roughness: 0.8, metalness: 0.1, transparent: true, opacity: 1,
         depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2
     }));
     mesh.rotation.x = -Math.PI / 2;
@@ -42,7 +42,7 @@ const SPECS = [
 
 export function createPads(scene, layer, onPress) {
     const pads = SPECS.map(spec => {
-        const mesh = new THREE.Mesh(geometry, material);
+        const mesh = new THREE.Mesh(geometry, material.clone());
         mesh.position.copy(spec.at);
         mesh.rotation.y = spec.turn;           // angled toward the viewer, like a desk button
         mesh.castShadow = true;
@@ -69,6 +69,11 @@ export function createPads(scene, layer, onPress) {
 export function setPad(pad, visible) {
     pad.mesh.visible = visible;
     pad.label.hidden = !visible;
+}
+
+// The pad under the pointer lifts its brightness a touch.
+export function lightPad(pad, on) {
+    pad.mesh.material.emissive.setHex(on ? 0x2a2d33 : 0x000000);
 }
 
 // Pressed pads sink a couple of millimetres.

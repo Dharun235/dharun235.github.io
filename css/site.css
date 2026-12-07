@@ -397,32 +397,32 @@ a {
 }
 
 .lab-pad {
+    /* the 3D pad is the control; this twin only shows while focused from the keyboard */
     position: absolute;
     left: 0;
     top: 0;
     pointer-events: auto;
     font: 500 0.78rem/1 var(--mono);
-    letter-spacing: 0.04em;
     color: var(--text);
-    background: rgba(12, 13, 15, 0.55);
-    border: 1px solid var(--faint);
-    border-radius: 999px;
-    padding: 0.4rem 0.75rem;
-    cursor: pointer;
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
     white-space: nowrap;
-    transition: border-color 0.15s, background 0.15s;
+    opacity: 0;
+}
+
+.lab-pad:not(:focus-visible) {
+    clip-path: inset(50%);
+}
+
+.lab-pad:focus-visible {
+    opacity: 1;
+    outline: none;
 }
 
 .lab-pad[hidden] {
     display: none;
-}
-
-.lab-pad.is-hot,
-.lab-pad:hover,
-.lab-pad:focus-visible {
-    border-color: var(--muted);
-    background: rgba(255, 255, 255, 0.08);
-    outline: none;
 }
 
 /* ── section mode: the lab stays on one side, one entry on the other ── */
