@@ -118,10 +118,39 @@ a {
     transition: color 0.2s;
 }
 
+.lab-label-n {
+    margin-right: 0.45em;
+    opacity: 0.5;
+}
+
+.lab-label {
+    transition: color 0.15s;
+}
+
 .lab-label.is-hot,
 .lab-label:hover,
 .lab-label:focus-visible {
     color: var(--text);
+    outline: none;
+}
+
+/* many parts on the table: number only, the name appears on the part being pointed at */
+.lab-labels.is-dense .lab-label:not(.is-hot):not(:focus-visible) .lab-label-t {
+    display: none;
+}
+
+.lab-labels.is-dense .lab-label:not(.is-hot):not(:focus-visible) .lab-label-n {
+    margin-right: 0;
+}
+
+.lab-labels.is-dense .lab-label.is-hot,
+.lab-labels.is-dense .lab-label:focus-visible {
+    z-index: 1;
+}
+
+.lab-label.is-hot .lab-label-n,
+.lab-label:focus-visible .lab-label-n {
+    opacity: 1;
 }
 
 .lab-labels.is-list {
@@ -153,17 +182,36 @@ a {
     color: var(--text);
 }
 
-.lab-back {
-    display: inline-block;
-    margin-bottom: 0.5rem;
+.lab-trail {
+    display: flex;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
     font: 400 0.72rem/1 var(--mono);
     color: var(--muted);
-    text-decoration: none;
     pointer-events: auto;
 }
 
-.lab-back:hover {
+.lab-trail a,
+.view-trail a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.lab-trail a:hover,
+.view-trail a:hover,
+.lab-trail a:focus-visible,
+.view-trail a:focus-visible {
     color: var(--text);
+}
+
+.lab-trail a:first-child::before,
+.view-trail a:first-child::before {
+    content: '← ';
+}
+
+.trail-sep {
+    opacity: 0.45;
 }
 
 .lab-hint {
@@ -196,13 +244,61 @@ a {
     letter-spacing: 0.06em;
 }
 
-.view-count a {
-    color: inherit;
-    text-decoration: none;
+.view-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font: 400 0.72rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--muted);
 }
 
-.view-count a:hover {
+.view-trail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.view-pager {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex: none;
+}
+
+.view-pager[hidden] {
+    display: none;
+}
+
+.view-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--faint);
+    border-radius: 50%;
+    font: 400 1rem/1 var(--sans);
     color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.view-arrow:hover,
+.view-arrow:focus-visible {
+    border-color: var(--muted);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.view-arrow.is-off {
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.view-count {
+    min-width: 4.2rem;
+    text-align: center;
 }
 
 .view-title[hidden] + .view-body {
@@ -232,6 +328,18 @@ a {
 
 .view-steps #viewNext {
     margin-left: auto;
+    text-align: right;
+}
+
+.view-steps a.is-off {
+    display: none;
+}
+
+.view-keys {
+    margin-top: 1.2rem;
+    font: 400 0.68rem/1.5 var(--mono);
+    color: var(--muted);
+    opacity: 0.7;
 }
 
 .view-steps a:hover {
@@ -306,6 +414,14 @@ a {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 0.1rem 1rem;
+    }
+
+    .lab-labels.is-dense .lab-label .lab-label-t {
+        display: inline !important;
+    }
+
+    .lab-labels.is-dense .lab-label .lab-label-n {
+        margin-right: 0.45em !important;
     }
 
     .lab-labels:not(.is-list) .lab-label {

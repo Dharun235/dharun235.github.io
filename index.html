@@ -36,7 +36,7 @@
         <canvas class="lab-canvas" id="labCanvas" aria-hidden="true"></canvas>
         <div class="lab-labels" id="labLabels"></div>
         <div class="lab-caption">
-            <a class="lab-back" id="labBack" href="#/" hidden></a>
+            <nav class="lab-trail" id="labTrail" aria-label="Back to" hidden></nav>
             <p class="lab-role" id="labRole">Computer Vision &amp; Robotics · MSc, Chalmers</p>
             <p class="lab-hint" id="labHint">Loading the robot…</p>
         </div>
@@ -44,13 +44,21 @@
 
     <!-- One section at a time, loaded from sections/<id>.html. -->
     <main class="view" id="view" hidden>
-        <p class="view-count" id="viewCount"></p>
+        <div class="view-head">
+            <nav class="view-trail" id="viewTrail" aria-label="Back to"></nav>
+            <span class="view-pager" id="viewPager">
+                <a class="view-arrow" id="viewPrevArrow" href="#/" aria-label="Previous">‹</a>
+                <span class="view-count" id="viewCount"></span>
+                <a class="view-arrow" id="viewNextArrow" href="#/" aria-label="Next">›</a>
+            </span>
+        </div>
         <h1 class="view-title" id="viewTitle"></h1>
         <div class="view-body" id="viewBody"></div>
-        <nav class="view-steps" aria-label="Previous and next section">
+        <nav class="view-steps" aria-label="Previous and next">
             <a class="view-prev" id="viewPrev" href="#/"></a>
             <a class="view-next" id="viewNext" href="#/"></a>
         </nav>
+        <p class="view-keys" id="viewKeys"></p>
     </main>
 
     <!-- Full list of sections. -->

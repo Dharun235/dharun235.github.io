@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { createStage } from './stage.js';
 import { loadRobot } from './robot.js';
-import { createBlocks, removeBlocks, resetBlock, placeLabels } from './blocks.js';
+import { createBlocks, removeBlocks, resetBlock, placeLabels, animateBlocks } from './blocks.js';
 
 const HOVER_HEIGHT = 0.17;
 const PRESENT = new THREE.Vector3(0, 0.46, 0.46);      // where a held block is shown
@@ -24,6 +24,7 @@ export async function createLab({ canvas, labels }) {
     let setKey = null;          // which set of blocks is on the table
     let blocks = [];
     let onChoose = () => {};    // called with a block index
+    let onBack = () => {};      // called when the held part is clicked (put it back, go up)
     let held = -1;              // block on the gripper
     let wanted = -1;            // block the entry view wants held
     let steps = [];             // queued moves
@@ -90,6 +91,8 @@ export async function createLab({ canvas, labels }) {
             if (reducedMotion) { onChoose(i); return; }
             setHot(i);
             steps = [...pickMoves(i), { to: at(blocks[i], top(blocks[i]) + 0.2, 0.75), dur: 0.2, run: () => { mode = 'leaving'; onChoose(i); } }];
+        } else if (i === wanted && held === wanted) {
+            onBack();           // clicking the part in the gripper puts it back
         } else {
             onChoose(i);        // the router decides; show() then moves the arm
         }
@@ -182,6 +185,8 @@ export async function createLab({ canvas, labels }) {
             // hold still while the next level loads
         } else if (mode === 'entry' && held >= 0) {
             goal.lerp(PRESENT, 1 - Math.exp(-dt * 4));
+        } else if (mode === 'choose' && hot >= 0 && !steps.length) {
+            goal.lerp(at(blocks[hot], top(blocks[hot]) + 0.06), 1 - Math.exp(-dt * 5));   // point at it
         } else if (pointerInside && mode === 'choose') {
             goal.lerp(pointerGoal, 1 - Math.exp(-dt * 6));
         } else if (!reducedMotion) {
@@ -189,6 +194,7 @@ export async function createLab({ canvas, labels }) {
             const idle = new THREE.Vector3(Math.sin(a) * 0.36, HOVER_HEIGHT + Math.sin(time * 0.7) * 0.02, 0.28 + Math.cos(a) * 0.06);
             goal.lerp(idle, 1 - Math.exp(-dt * 1.5));
         }
+        animateBlocks(blocks, dt);
         robot.reach(goal, move ? { iterations: 10, maxStep: 0.05 } : {});
         stage.update(dt);
         renderer.render(scene, camera);
@@ -210,13 +216,25 @@ export async function createLab({ canvas, labels }) {
 
     return {
         // route: { level: 'choose' | 'entry', key, shape, items: [{ label }], index }
-        show(route, choose) {
+        show(route, choose, back) {
             onChoose = choose;
+            onBack = back;
             if (setKey !== route.key) fill(route.key, route.items, route.shape);
             mode = route.level;
             wanted = mode === 'entry' ? route.index : -1;
+            if (mode === 'entry') {
+                if (labels.contains(document.activeElement)) document.activeElement.blur();
+                setHot(-1);
+            }
             markCurrent();
             start();
+        },
+        // Arrow keys / swipes while choosing: move the selection, and the arm with it.
+        browse(dir) {
+            if (mode !== 'choose' || !blocks.length) return;
+            const i = hot < 0 ? (dir > 0 ? 0 : blocks.length - 1) : (hot + dir + blocks.length) % blocks.length;
+            blocks[i].label.focus({ preventScroll: true });
+            setHot(i);
         }
     };
 }

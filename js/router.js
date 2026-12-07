@@ -51,71 +51,87 @@ const slug = text => text.toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9-]/g, '
 const pad = n => String(n).padStart(2, '0');
 const LAB = { href: '#/', label: 'Lab' };
 const HOME = {
-    level: 'choose', key: 'home', shape: HOME_SHAPE, crumbs: [], up: null,
+    level: 'choose', key: 'home', shape: HOME_SHAPE, name: '', trail: [],
     items: SECTIONS.filter(s => s.block).map(s => ({ label: s.title, href: href(s.id) }))
 };
 
 // Work out what a hash shows inside a loaded section.
+// trail: the levels above, nearest last (the last one is where "back" goes).
+// siblings: entries reachable with previous / next.
 function resolve(section, entries, parts) {
     const sectionHref = href(section.id);
+    const sectionLink = { href: sectionHref, label: section.title };
     if (section.single || entries.length === 1) {
         const i = HOME.items.findIndex(h => h.href === sectionHref);
         return {
-            level: 'entry', entry: entries[0], crumbs: [section.title], up: LAB,
+            level: 'entry', entry: entries[0], name: section.title, trail: [LAB], siblings: [],
             ...(i >= 0 ? { key: 'home', shape: HOME_SHAPE, items: HOME.items, index: i }
                 : { key: section.id, shape: section.shape, items: [{ label: section.title, href: sectionHref }], index: 0 })
         };
     }
     const groups = [...new Set(entries.map(e => e.group).filter(Boolean))];
     let list = entries;
-    let base = sectionHref;
-    let crumbs = [section.title];
-    let up = LAB;
+    let base = sectionLink;
+    let trail = [LAB];
     let rest = parts;
     if (groups.length > 1) {
         const group = groups.find(g => slug(g) === parts[0]);
         if (!group) {
             return {
-                level: 'choose', key: section.id, shape: GROUP_SHAPE, crumbs, up,
+                level: 'choose', key: section.id, shape: GROUP_SHAPE, name: section.title, trail,
                 items: groups.map(g => ({ label: g, href: `${sectionHref}/${slug(g)}` }))
             };
         }
         list = entries.filter(e => e.group === group);
-        base = `${sectionHref}/${slug(group)}`;
-        crumbs = [section.title, group];
-        up = { href: sectionHref, label: section.title };
+        base = { href: `${sectionHref}/${slug(group)}`, label: group };
+        trail = [LAB, sectionLink];
         rest = parts.slice(1);
     }
-    const items = list.map((e, k) => ({ label: e.label, href: `${base}/${k + 1}` }));
+    const items = list.map((e, k) => ({ label: e.label, href: `${base.href}/${k + 1}` }));
     const n = parseInt(rest[0], 10);
-    if (!n) return { level: 'choose', key: base, shape: section.shape, items, crumbs, up };
+    if (!n) return { level: 'choose', key: base.href, shape: section.shape, name: base.label, items, trail };
     const index = Math.min(n, list.length) - 1;
     return {
-        level: 'entry', key: base, shape: section.shape, items, index, entry: list[index], crumbs,
-        up: { href: base, label: crumbs[crumbs.length - 1] }
+        level: 'entry', key: base.href, shape: section.shape, items, index, entry: list[index],
+        name: base.label, trail: [...trail, base], siblings: items
     };
 }
 
+function fillTrail(nav, trail) {
+    nav.innerHTML = '';
+    trail.forEach((step, k) => {
+        if (k) nav.append(Object.assign(document.createElement('span'), { className: 'trail-sep', textContent: '/' }));
+        nav.append(Object.assign(document.createElement('a'), { href: step.href, textContent: step.label }));
+    });
+}
+
 // onChange(route): route.level is 'choose' (a table of parts) or 'entry' (one entry shown).
+// route.up is where "back" goes; route.prev / route.next are the neighbouring entries.
 export function startRouter({ onChange }) {
-    const view = document.getElementById('view');
-    const kicker = document.getElementById('viewCount');
-    const title = document.getElementById('viewTitle');
-    const body = document.getElementById('viewBody');
-    const prev = document.getElementById('viewPrev');
-    const next = document.getElementById('viewNext');
-    const role = document.getElementById('labRole');
-    const back = document.getElementById('labBack');
+    const $ = id => document.getElementById(id);
+    const view = $('view');
+    const viewTrail = $('viewTrail');
+    const pager = $('viewPager');
+    const count = $('viewCount');
+    const title = $('viewTitle');
+    const body = $('viewBody');
+    const prev = $('viewPrev');
+    const next = $('viewNext');
+    const prevArrow = $('viewPrevArrow');
+    const nextArrow = $('viewNextArrow');
+    const role = $('labRole');
+    const labTrail = $('labTrail');
     const baseRole = role.textContent;
     const baseTitle = document.title;
     let renders = 0;
 
     function setLink(a, item, text) {
-        a.hidden = !item;
-        if (item) {
-            a.href = item.href;
-            a.textContent = text;
-        }
+        a.classList.toggle('is-off', !item);
+        a.tabIndex = item ? 0 : -1;
+        a.setAttribute('aria-disabled', String(!item));
+        if (item) a.href = item.href;
+        else a.removeAttribute('href');
+        if (text !== undefined) a.textContent = item ? text : '';
     }
 
     async function render() {
@@ -133,28 +149,33 @@ export function startRouter({ onChange }) {
             if (ticket !== renders) return;          // moved on while loading
             route = resolve(section, entries, parts);
         }
+        route = {
+            ...route,
+            up: route.trail[route.trail.length - 1] || null,
+            prev: route.siblings ? route.siblings[route.index - 1] || null : null,
+            next: route.siblings ? route.siblings[route.index + 1] || null : null
+        };
 
-        const name = route.crumbs.length ? route.crumbs[route.crumbs.length - 1] : '';
+        document.body.classList.toggle('has-back', !!route.up);
         if (route.level === 'choose') {
             document.body.classList.remove('mode-section');
             view.hidden = true;
-            role.textContent = name || baseRole;
-            setLink(back, route.up, route.up && `← ${route.up.label}`);
-            document.body.classList.toggle('has-back', !!route.up);
-            document.title = name ? `${name} · Dharunkumar Senthilkumar` : baseTitle;
+            role.textContent = route.name || baseRole;
+            labTrail.hidden = !route.trail.length;
+            fillTrail(labTrail, route.trail);
+            document.title = route.name ? `${route.name} · Dharunkumar Senthilkumar` : baseTitle;
         } else {
-            const many = route.items.length > 1 && route.key !== 'home';
-            kicker.innerHTML = '';
-            const upLink = document.createElement('a');
-            upLink.href = route.up.href;
-            upLink.textContent = many ? route.crumbs.join(' / ') : `← ${route.up.label}`;
-            kicker.append(upLink, many ? ` · ${pad(route.index + 1)} / ${pad(route.items.length)}` : '');
-            title.textContent = route.crumbs[0];
+            const many = route.siblings.length > 1;
+            fillTrail(viewTrail, route.trail);
+            pager.hidden = !many;
+            count.textContent = many ? `${pad(route.index + 1)} / ${pad(route.siblings.length)}` : '';
+            setLink(prevArrow, route.prev);
+            setLink(nextArrow, route.next);
+            title.textContent = route.name;
             title.hidden = many;
             body.innerHTML = route.entry.html;
-            const sib = many ? route.items : [];
-            setLink(prev, sib[route.index - 1], sib[route.index - 1] && `← ${sib[route.index - 1].label}`);
-            setLink(next, sib[route.index + 1], sib[route.index + 1] && `${sib[route.index + 1].label} →`);
+            setLink(prev, route.prev, route.prev && `‹ ${route.prev.label}`);
+            setLink(next, route.next, route.next && `${route.next.label} ›`);
 
             const wasOpen = document.body.classList.contains('mode-section');
             document.body.classList.add('mode-section');
@@ -164,7 +185,7 @@ export function startRouter({ onChange }) {
             view.classList.add('is-in');
             if (!wasOpen) window.scrollTo(0, 0);
             view.scrollTop = 0;
-            document.title = `${many ? route.entry.label + ' · ' : ''}${route.crumbs[0]} · Dharunkumar Senthilkumar`;
+            document.title = `${many ? route.entry.label + ' · ' : ''}${route.name} · Dharunkumar Senthilkumar`;
         }
         onChange(route);
     }
