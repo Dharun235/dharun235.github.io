@@ -428,6 +428,7 @@ a {
 /* ── section mode: the lab stays on one side, one entry on the other ── */
 .mode-section .lab {
     right: 50%;
+    overflow: hidden;       /* part labels never spill into the text */
 }
 
 .mode-section .lab-caption {

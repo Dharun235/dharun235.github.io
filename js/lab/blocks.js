@@ -70,9 +70,6 @@ function etchMaterial(text) {
 const pad = n => String(n).padStart(2, '0');
 
 export function createBlocks(scene, items, labelLayer, shapeName = 'cube') {
-    // Long names that would overlap: labels show just the number until a part is pointed at.
-    const letters = items.reduce((n, item) => n + item.label.length, 0);
-    labelLayer.classList.toggle('is-dense', letters > 90);
     const shape = SHAPES[shapeName] || SHAPES.cube;
     const spread = THREE.MathUtils.degToRad(Math.min(160, Math.max(50, items.length * 18)));
     return items.map((item, i) => {
@@ -152,6 +149,28 @@ export function resetBlock(scene, block) {
     if (block.mesh.parent !== scene) scene.attach(block.mesh);
     block.mesh.position.copy(block.home);
     block.mesh.rotation.set(0, block.angle, 0);
+}
+
+// Labels that would overlap on screen show just the number until a part is pointed at
+// (class is-dense). Where labels form a list (phones), long names get one line each instead.
+export function fitLabels(blocks, layer) {
+    layer.classList.remove('is-dense');
+    if (!blocks.length) return;
+    if (getComputedStyle(blocks[0].label).position === 'static') {
+        const letters = blocks.reduce((n, b) => n + b.item.label.length, 0);
+        layer.classList.toggle('is-dense', letters > 90);
+        return;
+    }
+    const r = blocks.map(b => b.label.getBoundingClientRect());
+    for (let i = 0; i < r.length; i++) {
+        for (let j = i + 1; j < r.length; j++) {
+            if (r[i].left < r[j].right + 6 && r[j].left < r[i].right + 6 &&
+                r[i].top < r[j].bottom && r[j].top < r[i].bottom) {
+                layer.classList.add('is-dense');
+                return;
+            }
+        }
+    }
 }
 
 const v = new THREE.Vector3();

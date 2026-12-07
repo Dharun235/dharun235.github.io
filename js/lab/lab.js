@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { createStage } from './stage.js';
 import { loadRobot } from './robot.js';
-import { createBlocks, removeBlocks, resetBlock, placeLabels, animateBlocks } from './blocks.js';
+import { createBlocks, removeBlocks, resetBlock, placeLabels, animateBlocks, fitLabels } from './blocks.js';
 import { createPads, setPad, pressPad, lightPad, placePadLabels } from './pads.js';
 
 const HOVER_HEIGHT = 0.17;
@@ -41,6 +41,7 @@ export async function createLab({ canvas, labels }) {
     let steps = [];             // queued moves
     let move = null;            // current move
     let hot = -1;
+    let fitPending = false;     // re-check label overlap after the table or the screen changes
 
     // ── the goal the suction cup moves toward ──
     const goal = new THREE.Vector3(0, HOVER_HEIGHT, 0.32);
@@ -63,6 +64,7 @@ export async function createLab({ canvas, labels }) {
         hot = -1;
         removeBlocks(blocks);
         blocks = createBlocks(scene, items, labels, shape);
+        fitPending = true;
         setKey = key;
         blocks.forEach((b, i) => {
             b.label.addEventListener('click', () => choose(i));
@@ -220,6 +222,7 @@ export async function createLab({ canvas, labels }) {
         width = canvas.clientWidth || 1;
         height = canvas.clientHeight || 1;
         stage.resize(width, height);
+        fitPending = true;
     }
     new ResizeObserver(resize).observe(canvas);
     resize();
@@ -265,6 +268,10 @@ export async function createLab({ canvas, labels }) {
         stage.update(dt);
         renderer.render(scene, camera);
         placeLabels(blocks, camera, width, height);
+        if (fitPending) {
+            fitLabels(blocks, labels);
+            fitPending = false;
+        }
         placePadLabels(padList, camera, width, height);
     }
     function start() {
