@@ -84,7 +84,7 @@ export async function createLab({ canvas, labels }) {
         return [
             { to: at(b, top(b) + 0.07), dur: 0.7 },
             { to: at(b, top(b) + 0.001), dur: 0.45 },
-            { to: at(b, top(b) + 0.001), dur: 0.18, run: () => { robot.tool.attach(b.mesh); held = i; } },
+            { to: at(b, top(b) + 0.001), dur: 0.18, run: () => { robot.tool.attach(b.mesh); b.etch.visible = false; held = i; } },
             { to: at(b, top(b) + 0.2, 0.75), dur: 0.6 }
         ];
     }
@@ -216,6 +216,7 @@ export async function createLab({ canvas, labels }) {
     });
 
     // ── loop ──
+    let fitClock = 0;
     let width = 1;
     let height = 1;
     function resize() {
@@ -268,9 +269,11 @@ export async function createLab({ canvas, labels }) {
         stage.update(dt);
         renderer.render(scene, camera);
         placeLabels(blocks, camera, width, height);
-        if (fitPending) {
-            fitLabels(blocks, labels);
+        fitClock += dt;
+        if (fitPending || fitClock > 0.5) {      // the camera eases in, so labels are refitted now and then
+            fitLabels(blocks, labels, camera, width, height);
             fitPending = false;
+            fitClock = 0;
         }
         placePadLabels(padList, camera, width, height);
     }

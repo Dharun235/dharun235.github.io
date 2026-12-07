@@ -102,7 +102,7 @@ export function createBlocks(scene, items, labelLayer, shapeName = 'cube') {
         label.append(num, name);
         labelLayer.appendChild(label);
 
-        const block = { item, mesh, home, angle, label, height: shape.height, rise: -i * STAGGER };
+        const block = { item, mesh, etch, home, angle, label, height: shape.height, rise: -i * STAGGER };
         grow(block);
         return block;
     });
@@ -147,25 +147,46 @@ export function animateBlocks(blocks, dt) {
 
 export function resetBlock(scene, block) {
     if (block.mesh.parent !== scene) scene.attach(block.mesh);
+    block.etch.visible = true;
     block.mesh.position.copy(block.home);
     block.mesh.rotation.set(0, block.angle, 0);
 }
 
-// Labels that would overlap on screen show just the number until a part is pointed at
-// (class is-dense). Where labels form a list (phones), long names get one line each instead.
-export function fitLabels(blocks, layer) {
+// A label that would sit on top of another part moves below its own part. Labels that would
+// still overlap each other show just the number until a part is pointed at (class is-dense).
+// Where labels form a list (phones), long names get one line each instead.
+export function fitLabels(blocks, layer, camera, width, height) {
     layer.classList.remove('is-dense');
+    for (const b of blocks) b.below = false;
     if (!blocks.length) return;
     if (getComputedStyle(blocks[0].label).position === 'static') {
         const letters = blocks.reduce((n, b) => n + b.item.label.length, 0);
         layer.classList.toggle('is-dense', letters > 90);
         return;
     }
-    const r = blocks.map(b => b.label.getBoundingClientRect());
+    const origin = layer.getBoundingClientRect();
+    const rects = () => blocks.map(b => {
+        const r = b.label.getBoundingClientRect();
+        return { left: r.left - origin.left, right: r.right - origin.left, top: r.top - origin.top, bottom: r.bottom - origin.top };
+    });
+    const hit = (a, c, pad = 0) => a.left < c.right + pad && c.left < a.right + pad && a.top < c.bottom && c.top < a.bottom;
+
+    const parts = blocks.map(b => screenBox(b, camera, width, height));
+    placeLabels(blocks, camera, width, height);
+    let r = rects();
+    blocks.forEach((b, i) => { b.below = parts.some((p, j) => j !== i && hit(r[i], p)); });
+    if (blocks.some(b => b.below)) {
+        placeLabels(blocks, camera, width, height);
+        r = rects();
+        if (blocks.some((b, i) => b.below && parts.some((p, j) => j !== i && hit(r[i], p)))) {
+            for (const b of blocks) b.below = false;      // no room either way: numbers only
+            layer.classList.add('is-dense');
+            return;
+        }
+    }
     for (let i = 0; i < r.length; i++) {
         for (let j = i + 1; j < r.length; j++) {
-            if (r[i].left < r[j].right + 6 && r[j].left < r[i].right + 6 &&
-                r[i].top < r[j].bottom && r[j].top < r[i].bottom) {
+            if (hit(r[i], r[j], 6)) {
                 layer.classList.add('is-dense');
                 return;
             }
@@ -173,14 +194,31 @@ export function fitLabels(blocks, layer) {
     }
 }
 
+// Screen rectangle of a part standing at its place on the table.
+const box = new THREE.Box3();
+const corner = new THREE.Vector3();
+function screenBox(b, camera, width, height) {
+    if (!b.mesh.geometry.boundingBox) b.mesh.geometry.computeBoundingBox();
+    box.copy(b.mesh.geometry.boundingBox).translate(b.home);
+    const s = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
+    for (let k = 0; k < 8; k++) {
+        corner.set(k & 1 ? box.max.x : box.min.x, k & 2 ? box.max.y : box.min.y, k & 4 ? box.max.z : box.min.z).project(camera);
+        const x = (corner.x * 0.5 + 0.5) * width;
+        const y = (-corner.y * 0.5 + 0.5) * height;
+        s.left = Math.min(s.left, x); s.right = Math.max(s.right, x);
+        s.top = Math.min(s.top, y); s.bottom = Math.max(s.bottom, y);
+    }
+    return s;
+}
+
 const v = new THREE.Vector3();
 export function placeLabels(blocks, camera, width, height) {
     for (const b of blocks) {
         b.mesh.getWorldPosition(v);
-        v.y += b.height * 0.9;
+        v.y += b.height * (b.below ? -1 : 0.9);
         v.project(camera);
         const x = (v.x * 0.5 + 0.5) * width;
         const y = (-v.y * 0.5 + 0.5) * height;
-        b.label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+        b.label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${b.below ? '0' : '-100%'})`;
     }
 }

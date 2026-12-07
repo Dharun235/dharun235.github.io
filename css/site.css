@@ -115,12 +115,14 @@ a {
     padding: 0.35rem 0.2rem;
     cursor: pointer;
     white-space: nowrap;
+    /* stays readable where a label crosses a neighbouring part */
+    text-shadow: 0 0 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg);
     transition: color 0.2s;
 }
 
 .lab-label-n {
     margin-right: 0.45em;
-    opacity: 0.5;
+    color: color-mix(in srgb, currentColor 65%, var(--bg));
 }
 
 .lab-label {
@@ -150,7 +152,7 @@ a {
 
 .lab-label.is-hot .lab-label-n,
 .lab-label:focus-visible .lab-label-n {
-    opacity: 1;
+    color: inherit;
 }
 
 .lab-labels.is-list {
@@ -234,6 +236,7 @@ a {
     flex-wrap: wrap;
     gap: 0.45rem;
     min-width: 0;
+    line-height: 1.5;
 }
 
 .view-pager {

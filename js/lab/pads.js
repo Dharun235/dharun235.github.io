@@ -36,8 +36,8 @@ function etch(text) {
 }
 
 const SPECS = [
-    { id: 'back', etched: '← BACK', label: '← Back', at: new THREE.Vector3(-0.17, H / 2, 0.27), turn: 0.3 },
-    { id: 'home', etched: 'HOME', label: 'Home', at: new THREE.Vector3(0.17, H / 2, 0.27), turn: -0.3 }
+    { id: 'back', etched: '← BACK', label: '← Back', at: new THREE.Vector3(-0.16, H / 2, 0.2), turn: 0.3 },
+    { id: 'home', etched: 'HOME', label: 'Home', at: new THREE.Vector3(0.16, H / 2, 0.2), turn: -0.3 }
 ];
 
 export function createPads(scene, layer, onPress) {
