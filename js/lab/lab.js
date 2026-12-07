@@ -289,7 +289,7 @@ export async function createLab({ canvas, labels }) {
             onBack = back;
             onPad = pad;
             setPad(pads.back, !!route.up);
-            setPad(pads.home, route.trail.length > 1);      // Back already leads home one level down
+            setPad(pads.home, !!route.up);                  // everywhere except the lab itself
             if (setKey !== route.key) fill(route.key, route.items, route.shape);
             mode = route.level;
             wanted = mode === 'entry' ? route.index : -1;
