@@ -193,3 +193,14 @@
 .contact-item {
     font-size: 1rem;
 }
+
+/* about: portrait above the text */
+.about-photo {
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--faint);
+    margin-bottom: 1.8rem;
+}

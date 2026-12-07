@@ -182,38 +182,6 @@ a {
     color: var(--text);
 }
 
-.lab-trail {
-    display: flex;
-    gap: 0.45rem;
-    margin-bottom: 0.55rem;
-    font: 400 0.78rem/1 var(--mono);
-    color: var(--muted);
-    pointer-events: auto;
-}
-
-.lab-trail a,
-.view-trail a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.15s;
-}
-
-.lab-trail a:hover,
-.view-trail a:hover,
-.lab-trail a:focus-visible,
-.view-trail a:focus-visible {
-    color: var(--text);
-}
-
-.lab-trail a:first-child::before,
-.view-trail a:first-child::before {
-    content: '← ';
-}
-
-.trail-sep {
-    opacity: 0.45;
-}
-
 .lab-hint {
     margin-top: 0.25rem;
     font: 400 0.76rem/1.4 var(--mono);
@@ -252,6 +220,13 @@ a {
     font: 400 0.8rem/1 var(--mono);
     letter-spacing: 0.04em;
     color: var(--muted);
+}
+
+.view-keys {
+    margin-top: 3rem;
+    font: 400 0.74rem/1.5 var(--mono);
+    color: var(--muted);
+    opacity: 0.7;
 }
 
 .view-trail {
@@ -309,41 +284,6 @@ a {
     margin: 0.7rem 0 2.6rem;
     font: 500 clamp(2rem, 6vw, 3rem)/1.05 var(--sans);
     letter-spacing: -0.03em;
-}
-
-.view-steps {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 4rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--faint);
-}
-
-.view-steps a {
-    font: 400 0.84rem/1 var(--mono);
-    color: var(--muted);
-    text-decoration: none;
-}
-
-.view-steps #viewNext {
-    margin-left: auto;
-    text-align: right;
-}
-
-.view-steps a.is-off {
-    display: none;
-}
-
-.view-keys {
-    margin-top: 1.2rem;
-    font: 400 0.74rem/1.5 var(--mono);
-    color: var(--muted);
-    opacity: 0.7;
-}
-
-.view-steps a:hover {
-    color: var(--text);
 }
 
 /* ── index ── */
@@ -447,10 +387,6 @@ a {
         white-space: nowrap;
     }
 
-    /* inside a section the caption has a back link, so the list sits higher */
-    .has-back .lab-labels:not(.is-list) {
-        bottom: 7.6rem;
-    }
 }
 
 /* Back / Home pads on the table */
@@ -526,10 +462,6 @@ a {
     display: none;
 }
 
-/* no previous or next: drop the divider too */
-.view-steps:not(:has(a:not(.is-off))) {
-    display: none;
-}
 
 
 .view-body .project-item,

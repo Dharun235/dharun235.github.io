@@ -24,14 +24,13 @@ const viewKeys = document.getElementById('viewKeys');
 
 // One short line saying how to move around, for the level being shown.
 function hints(route) {
+    const many = route.siblings && route.siblings.length > 1;
     if (route.level === 'choose') {
-        hint.textContent = canHover
-            ? `Click a part to open it${route.up ? ' · press Back to go up' : ''} · ← → browse${route.up ? ' · Esc back' : ''}`
-            : `Tap a part or a name to open it${route.up ? '. Tap Back to go up.' : '.'}`;
+        hint.textContent = canHover ? 'Click a part to open it.' : 'Tap a part or a name to open it.';
     }
     viewKeys.textContent = canHover
-        ? `${route.siblings && route.siblings.length > 1 ? '← → next and previous · ' : ''}Back pad, Esc or the part in the gripper to go back`
-        : `${route.siblings && route.siblings.length > 1 ? 'Swipe the robot for next and previous. ' : ''}Tap Back on the table to go back.`;
+        ? `Keys: ${many ? '← → step · ' : ''}Esc back`
+        : (many ? 'Swipe the robot to step through.' : '');
 }
 
 async function startLab() {

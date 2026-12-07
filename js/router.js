@@ -104,12 +104,9 @@ function resolve(section, entries, parts) {
     };
 }
 
-function fillTrail(nav, trail) {
-    nav.innerHTML = '';
-    trail.forEach((step, k) => {
-        if (k) nav.append(Object.assign(document.createElement('span'), { className: 'trail-sep', textContent: '/' }));
-        nav.append(Object.assign(document.createElement('a'), { href: step.href, textContent: step.label }));
-    });
+// Where you are, as plain text ("Projects / Hobby Projects"); going back is the Back pad's job.
+function placeText(trail) {
+    return trail.filter(t => t.href !== LAB.href).map(t => t.label).join(' / ');
 }
 
 // onChange(route): route.level is 'choose' (a table of parts) or 'entry' (one entry shown).
@@ -122,12 +119,9 @@ export function startRouter({ onChange }) {
     const count = $('viewCount');
     const title = $('viewTitle');
     const body = $('viewBody');
-    const prev = $('viewPrev');
-    const next = $('viewNext');
     const prevArrow = $('viewPrevArrow');
     const nextArrow = $('viewNextArrow');
     const role = $('labRole');
-    const labTrail = $('labTrail');
     const baseRole = role.textContent;
     const baseTitle = document.title;
     let renders = 0;
@@ -163,17 +157,14 @@ export function startRouter({ onChange }) {
             next: route.siblings ? route.siblings[route.index + 1] || null : null
         };
 
-        document.body.classList.toggle('has-back', !!route.up);
         if (route.level === 'choose') {
             document.body.classList.remove('mode-section');
             view.hidden = true;
             role.textContent = route.name || baseRole;
-            labTrail.hidden = !route.trail.length;
-            fillTrail(labTrail, route.trail);
             document.title = route.name ? `${route.name} · Dharunkumar Senthilkumar` : baseTitle;
         } else {
             const many = route.siblings.length > 1;
-            fillTrail(viewTrail, route.trail);
+            viewTrail.textContent = many ? placeText(route.trail) : '';
             pager.hidden = !many;
             count.textContent = many ? `${pad(route.index + 1)} / ${pad(route.siblings.length)}` : '';
             setLink(prevArrow, route.prev);
@@ -181,8 +172,6 @@ export function startRouter({ onChange }) {
             title.textContent = route.name;
             title.hidden = many;
             body.innerHTML = route.entry.html;
-            setLink(prev, route.prev, route.prev && `‹ ${route.prev.label}`);
-            setLink(next, route.next, route.next && `${route.next.label} ›`);
 
             const wasOpen = document.body.classList.contains('mode-section');
             document.body.classList.add('mode-section');
