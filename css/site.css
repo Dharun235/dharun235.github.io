@@ -153,6 +153,19 @@ a {
     color: var(--text);
 }
 
+.lab-back {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font: 400 0.72rem/1 var(--mono);
+    color: var(--muted);
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.lab-back:hover {
+    color: var(--text);
+}
+
 .lab-hint {
     margin-top: 0.25rem;
     font: 400 0.72rem/1.4 var(--mono);
@@ -183,6 +196,19 @@ a {
     letter-spacing: 0.06em;
 }
 
+.view-count a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.view-count a:hover {
+    color: var(--text);
+}
+
+.view-title[hidden] + .view-body {
+    margin-top: 2rem;
+}
+
 .view-title {
     margin: 0.7rem 0 2.6rem;
     font: 500 clamp(2rem, 6vw, 3rem)/1.05 var(--sans);
@@ -202,6 +228,10 @@ a {
     font: 400 0.78rem/1 var(--mono);
     color: var(--muted);
     text-decoration: none;
+}
+
+.view-steps #viewNext {
+    margin-left: auto;
 }
 
 .view-steps a:hover {
@@ -274,7 +304,7 @@ a {
     .lab-labels:not(.is-list) {
         inset: auto var(--gutter) 6.2rem;
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 0.1rem 1rem;
     }
 
@@ -285,6 +315,14 @@ a {
         font: 400 0.95rem/1.3 var(--sans);
         color: var(--muted);
         padding: 0.45rem 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* inside a section the caption has a back link, so the list sits higher */
+    .has-back .lab-labels:not(.is-list) {
+        bottom: 7.6rem;
     }
 }
 
@@ -315,15 +353,6 @@ a {
     max-width: 44rem;
 }
 
-.view-title.is-small {
-    font-size: 0.78rem;
-    font-family: var(--mono);
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0.4rem 0 1.4rem;
-}
 
 .view-body .project-item,
 .view-body .exp-item,
@@ -347,11 +376,6 @@ a {
     letter-spacing: -0.02em;
 }
 
-.model-credit {
-    margin-top: 2rem;
-    font: 400 0.7rem/1.4 var(--mono);
-    color: var(--muted);
-}
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
     .mode-section .lab {

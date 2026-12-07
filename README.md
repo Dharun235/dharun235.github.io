@@ -8,8 +8,10 @@ shown at a time.
 
 - `index.html`: page shell (top bar, lab, section view, index).
 - `sections/*.html`: the content of each section, loaded on demand.
-- `js/sections.js`: the list and order of sections.
-- `js/router.js`: hash routes (`#/` for the lab, `#/<section>` for a section).
+- `js/sections.js`: the list and order of sections, and the part shape used for each.
+- `js/router.js`: hash routes. Each level is a table of parts: `#/` (sections), `#/projects`
+  (groups such as Portfolio / Hobby), `#/projects/portfolio` (entries), `#/projects/portfolio/3`
+  (one entry, held by the arm). Sections without groups skip the group level.
 - `js/lab/`: the Three.js scene: `stage.js` (renderer, lights, table),
   `robot.js` (UR5e model, vacuum gripper, inverse kinematics), `blocks.js`, `lab.js`.
 - `css/site.css`, `css/sections.css`: styles.

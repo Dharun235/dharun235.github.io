@@ -1,14 +1,13 @@
 // The robot lab.
 //
-// Home: one block per section; the arm follows the pointer, and picking a block lifts it
-// and then opens that section.
-// Section: the table is refilled with one block per entry. The arm holds the block of the
-// entry being read and puts it back before fetching the next one.
+// Every level of the site is a table of parts (see js/router.js).
+// choose: the arm follows the pointer; picking a part lifts it, then opens what it stands for.
+// entry:  the arm holds the part of the entry being read and puts it back before fetching
+//         the next one.
 import * as THREE from 'three';
 import { createStage } from './stage.js';
 import { loadRobot } from './robot.js';
-import { createBlocks, removeBlocks, resetBlock, placeLabels, BLOCK } from './blocks.js';
-import { createModelSlot } from './models.js';
+import { createBlocks, removeBlocks, resetBlock, placeLabels } from './blocks.js';
 
 const HOVER_HEIGHT = 0.17;
 const PRESENT = new THREE.Vector3(0, 0.46, 0.46);      // where a held block is shown
@@ -20,14 +19,13 @@ export async function createLab({ canvas, labels }) {
     const { renderer, scene, camera } = stage;
     const robot = await loadRobot(new URL('../../assets/models/ur5e.glb', import.meta.url).href);
     scene.add(robot.object);
-    const models = createModelSlot(scene);
 
-    let mode = null;            // 'home' | 'section'
+    let mode = null;            // 'choose' | 'entry' | 'leaving' (a pick is opening the next level)
     let setKey = null;          // which set of blocks is on the table
     let blocks = [];
     let onChoose = () => {};    // called with a block index
     let held = -1;              // block on the gripper
-    let wanted = -1;            // block the section view wants held
+    let wanted = -1;            // block the entry view wants held
     let steps = [];             // queued moves
     let move = null;            // current move
     let hot = -1;
@@ -45,14 +43,14 @@ export async function createLab({ canvas, labels }) {
         canvas.style.cursor = hot >= 0 ? 'pointer' : '';
     }
 
-    function fill(key, items) {
+    function fill(key, items, shape) {
         steps = [];
         move = null;
         held = -1;
         wanted = -1;
         hot = -1;
         removeBlocks(blocks);
-        blocks = createBlocks(scene, items, labels);
+        blocks = createBlocks(scene, items, labels, shape);
         setKey = key;
         blocks.forEach((b, i) => {
             b.label.addEventListener('click', () => choose(i));
@@ -65,7 +63,7 @@ export async function createLab({ canvas, labels }) {
 
     // ── moves ──
     const at = (b, y, pull = 1) => new THREE.Vector3(b.home.x * pull, y, b.home.z * pull);
-    const top = b => b.home.y + BLOCK / 2;
+    const top = b => b.home.y + b.height / 2;
 
     function pickMoves(i) {
         const b = blocks[i];
@@ -87,19 +85,19 @@ export async function createLab({ canvas, labels }) {
     }
 
     function choose(i) {
-        if (mode === 'home') {
-            if (steps.length || move) return;
+        if (mode === 'choose') {
+            if (steps.length || move || held >= 0) return;
             if (reducedMotion) { onChoose(i); return; }
             setHot(i);
-            steps = [...pickMoves(i), { to: at(blocks[i], top(blocks[i]) + 0.2, 0.75), dur: 0.2, run: () => onChoose(i) }];
+            steps = [...pickMoves(i), { to: at(blocks[i], top(blocks[i]) + 0.2, 0.75), dur: 0.2, run: () => { mode = 'leaving'; onChoose(i); } }];
         } else {
-            onChoose(i);        // the router decides; showSection() then moves the arm
+            onChoose(i);        // the router decides; show() then moves the arm
         }
     }
 
-    // In a section, bring the wanted block to the presenting spot, returning any other first.
+    // Bring the wanted block to the presenting spot (none when choosing), returning any other first.
     function plan() {
-        if (mode !== 'section' || steps.length || move || held === wanted) return;
+        if (mode === 'leaving' || steps.length || move || held === wanted) return;
         if (reducedMotion) {
             if (held >= 0) resetBlock(scene, blocks[held]);
             held = -1;
@@ -118,7 +116,7 @@ export async function createLab({ canvas, labels }) {
     }
 
     function markCurrent() {
-        blocks.forEach((b, i) => b.label.classList.toggle('is-current', mode === 'section' && i === wanted));
+        blocks.forEach((b, i) => b.label.classList.toggle('is-current', mode === 'entry' && i === wanted));
     }
 
     // ── pointer ──
@@ -180,9 +178,11 @@ export async function createLab({ canvas, labels }) {
             move.t += dt / move.dur;
             goal.lerpVectors(move.from, move.to, ease(Math.min(move.t, 1)));
             if (move.t >= 1) move = null;
-        } else if (mode === 'section' && held >= 0) {
+        } else if (mode === 'leaving') {
+            // hold still while the next level loads
+        } else if (mode === 'entry' && held >= 0) {
             goal.lerp(PRESENT, 1 - Math.exp(-dt * 4));
-        } else if (pointerInside && mode === 'home') {
+        } else if (pointerInside && mode === 'choose') {
             goal.lerp(pointerGoal, 1 - Math.exp(-dt * 6));
         } else if (!reducedMotion) {
             const a = time * 0.28;
@@ -190,7 +190,6 @@ export async function createLab({ canvas, labels }) {
             goal.lerp(idle, 1 - Math.exp(-dt * 1.5));
         }
         robot.reach(goal, move ? { iterations: 10, maxStep: 0.05 } : {});
-        models.update(time);
         stage.update(dt);
         renderer.render(scene, camera);
         placeLabels(blocks, camera, width, height);
@@ -209,31 +208,14 @@ export async function createLab({ canvas, labels }) {
     if (new URLSearchParams(location.search).has('debug')) window.__lab = { robot, goal, camera, scene, step, state: () => ({ mode, held, wanted, steps: steps.length, move: !!move, blocks: blocks.length }) };
     for (let k = 0; k < 40; k++) robot.reach(goal, { iterations: 4, maxStep: 0.1 });
 
-    async function showModel(config) {
-        const box = await models.show(config);
-        stage.setFocus(box);
-    }
-
     return {
-        showHome(items, choose) {
+        // route: { level: 'choose' | 'entry', key, shape, items: [{ label }], index }
+        show(route, choose) {
             onChoose = choose;
-            if (mode !== 'home' || setKey !== 'home') fill('home', items);
-            else blocks.forEach(b => resetBlock(scene, b));
-            mode = 'home';
-            steps = [];
-            move = null;
-            held = -1;
+            if (setKey !== route.key) fill(route.key, route.items, route.shape);
+            mode = route.level;
+            wanted = mode === 'entry' ? route.index : -1;
             markCurrent();
-            showModel(null);
-            start();
-        },
-        showSection(id, entries, index, choose) {
-            onChoose = choose;
-            if (mode !== 'section' || setKey !== id) fill(id, entries);
-            mode = 'section';
-            wanted = index;
-            markCurrent();
-            showModel(entries[index] && entries[index].model);
             start();
         }
     };
