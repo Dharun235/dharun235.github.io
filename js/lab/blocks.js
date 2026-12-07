@@ -154,14 +154,15 @@ export function resetBlock(scene, block) {
 
 // A label that would sit on top of another part moves below its own part. Labels that would
 // still overlap each other show just the number until a part is pointed at (class is-dense).
-// Where labels form a list (phones), long names get one line each instead.
+// Where labels form a list (phones), long names get one line each instead of two columns.
 export function fitLabels(blocks, layer, camera, width, height) {
     layer.classList.remove('is-dense');
     for (const b of blocks) b.below = false;
     if (!blocks.length) return;
     if (getComputedStyle(blocks[0].label).position === 'static') {
         const letters = blocks.reduce((n, b) => n + b.item.label.length, 0);
-        layer.classList.toggle('is-dense', letters > 90);
+        const longest = Math.max(...blocks.map(b => b.item.label.length));
+        layer.classList.toggle('is-dense', letters > 90 || longest > 18);
         return;
     }
     const origin = layer.getBoundingClientRect();
@@ -187,6 +188,7 @@ export function fitLabels(blocks, layer, camera, width, height) {
     for (let i = 0; i < r.length; i++) {
         for (let j = i + 1; j < r.length; j++) {
             if (hit(r[i], r[j], 6)) {
+                for (const b of blocks) b.below = false;   // numbers line up above their parts
                 layer.classList.add('is-dense');
                 return;
             }

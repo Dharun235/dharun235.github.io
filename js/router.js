@@ -104,9 +104,9 @@ function resolve(section, entries, parts) {
     };
 }
 
-// Where you are, as plain text ("Projects / Hobby Projects"); going back is the Back pad's job.
-function placeText(trail) {
-    return trail.filter(t => t.href !== LAB.href).map(t => t.label).join(' / ');
+// Where you are, as level names (Projects, Hobby Projects); going back is the Back pad's job.
+function placeSteps(trail) {
+    return trail.filter(t => t.href !== LAB.href).map(t => t.label);
 }
 
 // onChange(route): route.level is 'choose' (a table of parts) or 'entry' (one entry shown).
@@ -164,7 +164,13 @@ export function startRouter({ onChange }) {
             document.title = route.name ? `${route.name} · Dharunkumar Senthilkumar` : baseTitle;
         } else {
             const many = route.siblings.length > 1;
-            viewTrail.textContent = many ? placeText(route.trail) : '';
+            // each level name stays on one line, so a narrow screen breaks only between levels
+            viewTrail.replaceChildren(...(many ? placeSteps(route.trail) : []).flatMap((t, i) => {
+                const span = document.createElement('span');
+                span.className = 'view-trail-step';
+                span.textContent = t;
+                return i ? [document.createTextNode('/'), span] : [span];
+            }));
             pager.hidden = !many;
             count.textContent = many ? `${pad(route.index + 1)} / ${pad(route.siblings.length)}` : '';
             setLink(prevArrow, route.prev);
@@ -206,7 +212,20 @@ export function startIndex() {
         button.setAttribute('aria-expanded', String(open));
         button.textContent = open ? 'Close' : 'Index';
         document.body.classList.toggle('index-open', open);
-        if (open) list.querySelector('a')?.focus();
+        if (!open) return;
+        // mark the section you are in, and start the keyboard there
+        const here = location.hash.split('/')[1] || '';
+        let current = null;
+        list.querySelectorAll('a').forEach(a => {
+            const on = here !== '' && a.getAttribute('href') === href(here);
+            if (on) {
+                a.setAttribute('aria-current', 'page');
+                current = a;
+            } else {
+                a.removeAttribute('aria-current');
+            }
+        });
+        (current || list.querySelector('a'))?.focus({ preventScroll: true });
     }
     button.addEventListener('click', () => setOpen(panel.hidden));
     panel.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });

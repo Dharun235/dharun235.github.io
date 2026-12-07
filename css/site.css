@@ -239,6 +239,10 @@ a {
     line-height: 1.5;
 }
 
+.view-trail-step {
+    white-space: nowrap;
+}
+
 .view-pager {
     display: inline-flex;
     align-items: center;
@@ -335,8 +339,13 @@ a {
 }
 
 .index-list a:hover,
-.index-list a:focus-visible {
+.index-list a:focus-visible,
+.index-list a[aria-current] {
     color: var(--text);
+}
+
+.index-list a[aria-current]::before {
+    color: var(--accent);
 }
 
 .noscript {
@@ -443,8 +452,8 @@ a {
     transition: opacity 0.2s, color 0.2s;
 }
 
-.mode-section .lab-label.is-hot,
-.mode-section .lab-label.is-current {
+/* the held part's name is already the page title, so only a part pointed at is named */
+.mode-section .lab-label.is-hot {
     opacity: 1;
     color: var(--text);
 }
