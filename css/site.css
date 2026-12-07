@@ -287,3 +287,88 @@ a {
         padding: 0.45rem 0;
     }
 }
+
+/* ── section mode: the lab stays on one side, one entry on the other ── */
+.mode-section .lab {
+    right: 50%;
+}
+
+.mode-section .lab-caption {
+    display: none;
+}
+
+.mode-section .lab-label {
+    opacity: 0;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.mode-section .lab-label.is-hot,
+.mode-section .lab-label.is-current {
+    opacity: 1;
+    color: var(--text);
+}
+
+.mode-section .view {
+    width: auto;
+    margin: 0 0 0 50%;
+    padding: 7rem clamp(1.5rem, 5vw, 4.5rem) 4rem;
+    max-width: 44rem;
+}
+
+.view-title.is-small {
+    font-size: 0.78rem;
+    font-family: var(--mono);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.4rem 0 1.4rem;
+}
+
+.view-body .project-item,
+.view-body .exp-item,
+.view-body .edu-item,
+.view-body .cert-item,
+.view-body .award-item,
+.view-body .vol-item,
+.view-body .skills-category {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.view-body .project-title,
+.view-body .exp-role,
+.view-body .edu-school,
+.view-body .cert-title,
+.view-body .award-title,
+.view-body .vol-role {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.model-credit {
+    margin-top: 2rem;
+    font: 400 0.7rem/1.4 var(--mono);
+    color: var(--muted);
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+    .mode-section .lab {
+        right: 0;
+        bottom: auto;
+        height: 42vh;
+        z-index: 2;
+        box-shadow: 0 1px 0 var(--faint);
+    }
+
+    .mode-section .lab-labels {
+        display: none;
+    }
+
+    .mode-section .view {
+        margin: 0;
+        padding: calc(42vh + 1.2rem) var(--gutter) 3rem;
+        max-width: none;
+    }
+}

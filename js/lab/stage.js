@@ -65,7 +65,46 @@ export function createStage(canvas) {
     scene.add(table);
 
     const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 20);
+    const base = { position: new THREE.Vector3(), target: new THREE.Vector3() };
+    const want = { position: new THREE.Vector3(), target: new THREE.Vector3() };
     const target = new THREE.Vector3();
+    const probe = new THREE.PerspectiveCamera();
+    const SCENE_BOX = new THREE.Box3(new THREE.Vector3(-0.56, 0, -0.2), new THREE.Vector3(0.56, 0.85, 0.56));
+    let focus = null;      // extra box to keep in frame (a display model), or null
+
+    // Start from the framing for this screen shape, then step back until `focus` fits.
+    function plan() {
+        want.position.copy(base.position);
+        want.target.copy(base.target);
+        if (!focus) return;
+        // Keep the robot and the ring of blocks in frame as well as the model.
+        const all = focus.clone().union(SCENE_BOX);
+        const center = focus.getCenter(new THREE.Vector3());
+        want.target.x += (center.x - want.target.x) * 0.5;
+        want.target.y = Math.max(want.target.y, Math.min(center.y, 0.55));
+        const dir = new THREE.Vector3().subVectors(base.position, base.target);
+        probe.fov = camera.fov;
+        probe.aspect = camera.aspect;
+        probe.updateProjectionMatrix();
+        const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(k => new THREE.Vector3(
+            k & 1 ? all.max.x : all.min.x, k & 2 ? all.max.y : all.min.y, k & 4 ? all.max.z : all.min.z));
+        for (let f = 1; f < 3; f += 0.05) {
+            probe.position.copy(want.target).addScaledVector(dir, f);
+            probe.lookAt(want.target);
+            probe.updateMatrixWorld(true);
+            if (corners.every(c => {
+                const p = c.clone().project(probe);
+                return Math.abs(p.x) < 0.88 && Math.abs(p.y) < 0.72;
+            })) break;
+        }
+        want.position.copy(probe.position);
+    }
+
+    function applyFog() {
+        const distance = camera.position.distanceTo(target);
+        scene.fog.near = distance + 0.4;     // the floor fades out behind the scene, never in front
+        scene.fog.far = distance + 3.2;
+    }
 
     function resize(width, height) {
         renderer.setSize(width, height, false);
@@ -73,23 +112,38 @@ export function createStage(canvas) {
         // Portrait screens are narrow, so the camera steps back to keep every block in frame.
         if (camera.aspect < 0.8) {
             camera.fov = 40;
-            camera.position.set(0, 1.85, 2.85);
-            target.set(0, 0.02, 0.1);
+            base.position.set(0, 1.85, 2.85);
+            base.target.set(0, 0.02, 0.1);
         } else if (camera.aspect < 1.3) {
             camera.fov = 32;
-            camera.position.set(0, 1.4, 2.4);
-            target.set(0, 0.3, 0.1);
+            base.position.set(0, 1.4, 2.4);
+            base.target.set(0, 0.3, 0.1);
         } else {
             camera.fov = 30;
-            camera.position.set(0, 1.2, 2.05);
-            target.set(0, 0.3, 0.12);
+            base.position.set(0, 1.2, 2.05);
+            base.target.set(0, 0.3, 0.12);
         }
-        camera.lookAt(target);
         camera.updateProjectionMatrix();
-        const distance = camera.position.distanceTo(target);
-        scene.fog.near = distance + 0.4;     // the floor fades out behind the robot, never in front
-        scene.fog.far = distance + 3.2;
+        plan();
+        camera.position.copy(want.position);
+        target.copy(want.target);
+        camera.lookAt(target);
+        applyFog();
     }
 
-    return { renderer, scene, camera, resize };
+    // Glide the camera toward its planned framing.
+    function update(dt) {
+        const k = 1 - Math.exp(-dt * 2.5);
+        camera.position.lerp(want.position, k);
+        target.lerp(want.target, k);
+        camera.lookAt(target);
+        applyFog();
+    }
+
+    function setFocus(box) {
+        focus = box;
+        plan();
+    }
+
+    return { renderer, scene, camera, resize, update, setFocus };
 }
