@@ -87,7 +87,7 @@ export function createStage(canvas) {
         if (camera.aspect < 0.8) {
             camera.fov = 40;
             base.position.set(0, 1.85, 2.85);
-            base.target.set(0, 0.02, 0.1);
+            base.target.set(0, -0.1, 0.1);
         } else if (camera.aspect < 1.3) {
             camera.fov = 32;
             base.position.set(0, 1.4, 2.4);

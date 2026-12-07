@@ -69,6 +69,11 @@
     color: var(--muted);
 }
 
+/* "· Company" never breaks away from its dot */
+.exp-company {
+    display: inline-block;
+}
+
 .exp-meta,
 .edu-meta,
 .award-date,

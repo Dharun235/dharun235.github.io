@@ -7,7 +7,7 @@ export const SECTIONS = [
     { id: 'experience', shape: 'cylinder', title: 'Experience', block: true },
     { id: 'projects', shape: 'hex', title: 'Projects', block: true },
     { id: 'education', shape: 'cylinder', title: 'Education', block: true },
-    { id: 'skills', shape: 'hex', title: 'Skills', block: true },
+    { id: 'skills', title: 'Skills', block: true, single: true },
     { id: 'open-source', shape: 'cube', title: 'Open Source', block: true },
     { id: 'competitions', shape: 'cylinder', title: 'Competitions', block: true },
     { id: 'certifications', shape: 'cube', title: 'Certifications' },
@@ -19,6 +19,8 @@ export const SECTIONS = [
 // One entry per item inside a section, in document order.
 export const ENTRY_SELECTOR = '.exp-item, .edu-item, .project-item, .cert-item, .award-item, .vol-item, .skills-category';
 export const ENTRY_TITLE = '.project-title, .exp-role, .edu-school, .cert-title, .award-title, .vol-role, .skills-label';
+// Added to a label when two entries of a section share a title (e.g. two "Research Assistant" roles).
+export const ENTRY_SUB = '.exp-company, .vol-org, .edu-degree, .cert-issuer';
 
 // Parts used on the home table and for groups inside a section (e.g. Portfolio / Hobby).
 export const HOME_SHAPE = 'cube';

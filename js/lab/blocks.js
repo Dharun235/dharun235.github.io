@@ -70,8 +70,9 @@ function etchMaterial(text) {
 const pad = n => String(n).padStart(2, '0');
 
 export function createBlocks(scene, items, labelLayer, shapeName = 'cube') {
-    // Many parts: labels show just the number until a part is pointed at.
-    labelLayer.classList.toggle('is-dense', items.length > 6);
+    // Long names that would overlap: labels show just the number until a part is pointed at.
+    const letters = items.reduce((n, item) => n + item.label.length, 0);
+    labelLayer.classList.toggle('is-dense', letters > 90);
     const shape = SHAPES[shapeName] || SHAPES.cube;
     const spread = THREE.MathUtils.degToRad(Math.min(160, Math.max(50, items.length * 18)));
     return items.map((item, i) => {

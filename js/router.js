@@ -5,14 +5,17 @@
 //   #/projects/portfolio/3      one entry, held by the arm, its text beside it
 //   #/experience/2              an entry in a section without groups
 // Section content comes from sections/<id>.html and is split into entries here.
-import { SECTIONS, ENTRY_SELECTOR, ENTRY_TITLE, HOME_SHAPE, GROUP_SHAPE } from './sections.js';
+import { SECTIONS, ENTRY_SELECTOR, ENTRY_TITLE, ENTRY_SUB, HOME_SHAPE, GROUP_SHAPE } from './sections.js';
 
 const cache = new Map();
 
+const clean = text => text.replace(/[↗→]/g, '').replace(/\s+/g, ' ').trim();
 function shortTitle(text) {
-    const t = text.replace(/\s+/g, ' ').trim().split(' — ')[0];
-    return t.length > 30 ? t.slice(0, 28).trimEnd() + '…' : t;
+    const t = clean(text).split(' — ')[0];
+    return t.length > 34 ? t.slice(0, 32).trimEnd() + '…' : t;
 }
+// "· Chalmers University of Technology" -> "Chalmers"
+const shortOrg = text => clean(text).replace(/^·\s*/, '').split(/ University| — | · /)[0];
 
 // Split a section fragment into entries: { title, label, group, html }.
 function splitEntries(section, html) {
@@ -21,12 +24,16 @@ function splitEntries(section, html) {
     if (section.single) return [{ title: section.title, label: section.title, group: '', html: box.innerHTML }];
     return [...box.querySelectorAll(ENTRY_SELECTOR)].map(el => {
         const titleEl = el.querySelector(ENTRY_TITLE);
-        const title = (titleEl ? titleEl.textContent : section.title).replace(/\s+/g, ' ').trim();
+        const title = clean(titleEl ? titleEl.textContent : section.title);
+        const subEl = el.querySelector(ENTRY_SUB);
         let group = '';
         for (let p = el.previousElementSibling; p; p = p.previousElementSibling) {
             if (p.classList.contains('proj-label')) { group = p.textContent.trim(); break; }
         }
-        return { title, label: shortTitle(title), group, html: el.outerHTML };
+        return { title, label: shortTitle(title), sub: subEl ? shortOrg(subEl.textContent) : '', group, html: el.outerHTML };
+    }).map((e, i, all) => {
+        const twin = all.some((o, j) => j !== i && o.label === e.label);
+        return twin && e.sub ? { ...e, label: shortTitle(`${e.label} · ${e.sub}`) } : e;
     });
 }
 
