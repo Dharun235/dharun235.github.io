@@ -1192,6 +1192,14 @@
             box-shadow: 0 0 8px #a8c4ff;
         }
 
+        .skills-label.proj-label {
+            margin-bottom: 1.2rem;
+        }
+
+        .skills-label.proj-label-next {
+            margin-top: 2.5rem;
+        }
+
         .course-grid {
             display: flex;
             flex-wrap: wrap;
@@ -2559,6 +2567,8 @@
         <section class="section" id="projects">
             <h2 class="section-title"><span class="index">05</span> Projects</h2>
 
+            <div class="skills-label proj-label">Portfolio Projects</div>
+
             <div class="project-item">
                 <div class="project-title">Master's Thesis — Image-Based Analysis and Estimation of Welding Features for Adaptive Control</div>
                 <div class="project-desc">
@@ -2648,25 +2658,6 @@
             </div>
 
             <div class="project-item">
-                <div class="project-title">Video-Guided Dexterous Manipulation</div>
-                <div class="project-desc">
-                    <ul>
-                        <li>Converted a recorded human tabletop demonstration into Unitree G1 humanoid motion with an
-                            Inspire five-finger hand in MuJoCo, covering grasp, carry, turn, placement and release.</li>
-                        <li>Built a pipeline of FastHaMeR/MANO hand estimation, object-pose tracking, camera
-                            calibration, arm–waist inverse kinematics, and position control with per-finger contact
-                            feedback.</li>
-                        <li>Verified results with pose, contact and placement checks and an independent replay of the
-                            complete motor stream.</li>
-                    </ul>
-                </div>
-                <div class="project-links">
-                    <a class="project-link" href="https://github.com/Dharun235/video-guided-dexterous-manipulation"
-                        target="_blank" rel="noopener">↗ GitHub</a>
-                </div>
-            </div>
-
-            <div class="project-item">
                 <div class="project-title">Model-Based Control of Crazyflie Quadrotor</div>
                 <div class="project-desc">
                     <ul>
@@ -2680,11 +2671,8 @@
                     <a class="project-link" href="QuadrotorControlReport.pdf" target="_blank" rel="noopener">↗ Quadrotor report</a>
                 </div>
             </div>
-        </section>
 
-        <!-- 06 · OPEN SOURCE -->
-        <section class="section" id="open-source">
-            <h2 class="section-title"><span class="index">06</span> Open Source</h2>
+            <div class="skills-label proj-label proj-label-next">Hobby Projects</div>
 
             <div class="project-item">
                 <div class="project-title">Vexa — A Beginner-Friendly Language for Computer Vision</div>
@@ -2732,6 +2720,144 @@
                 <div class="project-links">
                     <a class="project-link" href="https://github.com/Dharun235/ros-agent"
                         target="_blank" rel="noopener">↗ GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Trailscope</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Turns trail-camera photos into which animal, how far it is from the camera, and where it is on
+                            the map, using Google SpeciesNet and Metric3D v2 depth.</li>
+                        <li>Built at the Gothenburg Fixathon 2026 (Team 8, Challenge 1A).</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/Dharun235/trailscope"
+                        target="_blank" rel="noopener">↗ GitHub</a>
+                    <a class="project-link" href="https://youtu.be/tse_wUUsBrk"
+                        target="_blank" rel="noopener">↗ Demo</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Video-Guided Dexterous Manipulation</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Converted a recorded human tabletop demonstration into Unitree G1 humanoid motion with an
+                            Inspire five-finger hand in MuJoCo, covering grasp, carry, turn, placement and release.</li>
+                        <li>Built a pipeline of FastHaMeR/MANO hand estimation, object-pose tracking, camera
+                            calibration, arm–waist inverse kinematics, and position control with per-finger contact
+                            feedback.</li>
+                        <li>Verified results with pose, contact and placement checks and an independent replay of the
+                            complete motor stream.</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/Dharun235/video-guided-dexterous-manipulation"
+                        target="_blank" rel="noopener">↗ GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Desktop Robotic Arm</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Simulated SO-101 arm with a wrist camera in MuJoCo that follows plain-language commands such
+                            as "put the toy lion on the orange saucer", running on a laptop.</li>
+                        <li>Small pretrained models read the command and find the objects; geometry and sensor checks do
+                            the rest. Usable from a web page, the terminal or a dora-rs dataflow with Rerun.</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/Dharun235/desktop-robotic-arm"
+                        target="_blank" rel="noopener">↗ GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Tamil Fingerspelling Assistant</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Real-time Tamil fingerspelling from a webcam: RTMPose hand landmarks and finger-state rules
+                            turn stable signs into Tamil Unicode text in the browser.</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/Dharun235/tamil-fingerspelling-assistant"
+                        target="_blank" rel="noopener">↗ GitHub</a>
+                    <a class="project-link" href="https://youtu.be/LY9RouhBgpQ"
+                        target="_blank" rel="noopener">↗ Demo</a>
+                    <a class="project-link" href="https://devpost.com/software/bi-directional-real-time-fingerspelling-assistant"
+                        target="_blank" rel="noopener">↗ Devpost</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 · OPEN SOURCE -->
+        <section class="section" id="open-source">
+            <h2 class="section-title"><span class="index">06</span> Open Source</h2>
+
+            <div class="project-item">
+                <div class="project-title">STUMPY — TSADIS Tutorial Notebook</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Reproduced the TSADIS paper (Tafazoli and Keogh, SDM 2023) on finding K of N anomalies in
+                            multi-dimensional time series, using STUMPY matrix profiles.</li>
+                        <li>Recreated Figures 1–9 and Tables 4–6; merged into the STUMPY docs.</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/stumpy-dev/stumpy/pull/1248"
+                        target="_blank" rel="noopener">↗ PR #1248</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">SciPy — tf2sos Pure Delay Tests</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Added test coverage to an open SciPy pull request that keeps pure delays in
+                            scipy.signal.tf2sos (issue #26417).</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/scipy/scipy/pull/26498"
+                        target="_blank" rel="noopener">↗ PR #26498</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">SProctor — Exam Proctoring Tool</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Added object detection for images and MTCNN face detection to a tool that helps monitor
+                            students during exams (GSSoC Extd and Hacktoberfest 2024).</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/tanie-lalwani/sproctor/pull/75"
+                        target="_blank" rel="noopener">↗ PR #75</a>
+                    <a class="project-link" href="https://github.com/tanie-lalwani/sproctor/pull/107"
+                        target="_blank" rel="noopener">↗ PR #107</a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">PyVerse — Python Project Collection</div>
+                <div class="project-desc">
+                    <ul>
+                        <li>Added three projects: real-time feature detection and matching, face mask detection, and fake
+                            news detection (GSSoC Extd and Hacktoberfest 2024).</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/UTSAVS26/PyVerse/pull/900"
+                        target="_blank" rel="noopener">↗ PR #900</a>
+                    <a class="project-link" href="https://github.com/UTSAVS26/PyVerse/pull/941"
+                        target="_blank" rel="noopener">↗ PR #941</a>
+                    <a class="project-link" href="https://github.com/UTSAVS26/PyVerse/pull/1017"
+                        target="_blank" rel="noopener">↗ PR #1017</a>
                 </div>
             </div>
         </section>
