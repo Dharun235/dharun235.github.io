@@ -1,0 +1,190 @@
+/* Content inside a section view (markup comes from sections/*.html). */
+.view-body {
+    color: var(--text);
+}
+
+.view-body a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.view-body a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.about-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* Shared rhythm: every entry is a block separated by a hairline. */
+.exp-item,
+.edu-item,
+.project-item,
+.cert-item,
+.award-item,
+.vol-item,
+.contact-group,
+.skills-category {
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--faint);
+}
+
+.exp-item:first-child,
+.edu-item:first-child,
+.project-item:first-child,
+.cert-item:first-child,
+.award-item:first-child,
+.vol-item:first-child,
+.contact-group:first-child,
+.skills-category:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+/* titles */
+.exp-role,
+.edu-school,
+.project-title,
+.cert-title,
+.award-title,
+.vol-role {
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.edu-school a {
+    color: var(--text);
+}
+
+/* secondary lines */
+.exp-company,
+.edu-degree,
+.cert-provider,
+.award-issuer,
+.vol-org {
+    color: var(--muted);
+}
+
+.exp-meta,
+.edu-meta,
+.award-date,
+.vol-date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 0.25rem;
+    font: 400 0.75rem/1.6 var(--mono);
+    color: var(--muted);
+}
+
+.exp-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.exp-desc,
+.project-desc,
+.award-desc,
+.vol-desc {
+    margin-top: 0.7rem;
+    color: #c9cacd;
+    font-size: 0.95rem;
+}
+
+.exp-desc ul,
+.project-desc ul {
+    list-style: none;
+}
+
+.exp-desc li,
+.project-desc li {
+    position: relative;
+    padding-left: 1rem;
+    margin-top: 0.35rem;
+}
+
+.exp-desc li::before,
+.project-desc li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.35rem;
+    height: 1px;
+    background: var(--muted);
+}
+
+.project-links,
+.cert-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+}
+
+.cert-content {
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.project-links {
+    margin-top: 0.7rem;
+}
+
+.project-link,
+.cert-link,
+.award-link {
+    font: 400 0.78rem/1.6 var(--mono);
+}
+
+.award-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+}
+
+/* group labels (skills, projects) */
+.skills-label,
+.contact-group-title {
+    font: 400 0.72rem/1 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+}
+
+.proj-label {
+    margin: 0 0 1.4rem;
+}
+
+.proj-label-next {
+    margin-top: 3rem;
+}
+
+.proj-label + .project-item {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+}
+
+.skill-tag {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contact-item {
+    font-size: 1rem;
+}
