@@ -453,6 +453,42 @@ a {
     }
 }
 
+/* Back / Home pads on the table */
+.lab-pads {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.lab-pad {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+    font: 500 0.78rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--text);
+    background: rgba(12, 13, 15, 0.55);
+    border: 1px solid var(--faint);
+    border-radius: 999px;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.lab-pad[hidden] {
+    display: none;
+}
+
+.lab-pad.is-hot,
+.lab-pad:hover,
+.lab-pad:focus-visible {
+    border-color: var(--muted);
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
 /* ── section mode: the lab stays on one side, one entry on the other ── */
 .mode-section .lab {
     right: 50%;

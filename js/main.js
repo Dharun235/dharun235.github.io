@@ -26,12 +26,12 @@ const viewKeys = document.getElementById('viewKeys');
 function hints(route) {
     if (route.level === 'choose') {
         hint.textContent = canHover
-            ? `Click a part to open it · ← → to browse${route.up ? ' · Esc to go back' : ''}`
-            : 'Tap a part or a name to open it.';
+            ? `Click a part to open it${route.up ? ' · press Back to go up' : ''} · ← → browse${route.up ? ' · Esc back' : ''}`
+            : `Tap a part or a name to open it${route.up ? '. Tap Back to go up.' : '.'}`;
     }
     viewKeys.textContent = canHover
-        ? `${route.siblings && route.siblings.length > 1 ? '← → next and previous · ' : ''}Esc or click the part in the gripper to go back`
-        : (route.siblings && route.siblings.length > 1 ? 'Swipe the robot for next and previous.' : '');
+        ? `${route.siblings && route.siblings.length > 1 ? '← → next and previous · ' : ''}Back pad, Esc or the part in the gripper to go back`
+        : `${route.siblings && route.siblings.length > 1 ? 'Swipe the robot for next and previous. ' : ''}Tap Back on the table to go back.`;
 }
 
 async function startLab() {
@@ -90,7 +90,10 @@ startRouter({
         await ready;
         if (current !== route) return;
         hints(route);
-        if (lab) lab.show(route, i => goTo(route.items[i]), () => goTo(route.up));
+        if (lab) {
+            lab.show(route, i => goTo(route.items[i]), () => goTo(route.up),
+                id => goTo(id === 'home' ? { href: '#/' } : route.up));
+        }
         else listFallback(route);
     }
 });

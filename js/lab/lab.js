@@ -4,10 +4,12 @@
 // choose: the arm follows the pointer; picking a part lifts it, then opens what it stands for.
 // entry:  the arm holds the part of the entry being read and puts it back before fetching
 //         the next one.
+// Two pads in front of the robot, Back and Home, are pressed by the arm to go up a level or home.
 import * as THREE from 'three';
 import { createStage } from './stage.js';
 import { loadRobot } from './robot.js';
 import { createBlocks, removeBlocks, resetBlock, placeLabels, animateBlocks } from './blocks.js';
+import { createPads, setPad, pressPad, placePadLabels } from './pads.js';
 
 const HOVER_HEIGHT = 0.17;
 const PRESENT = new THREE.Vector3(0, 0.46, 0.46);      // where a held block is shown
@@ -19,6 +21,15 @@ export async function createLab({ canvas, labels }) {
     const { renderer, scene, camera } = stage;
     const robot = await loadRobot(new URL('../../assets/models/ur5e.glb', import.meta.url).href);
     scene.add(robot.object);
+    await document.fonts.load("500 64px 'JetBrains Mono'").catch(() => {});
+
+    const padLayer = document.createElement('div');
+    padLayer.className = 'lab-pads';
+    labels.after(padLayer);
+    const pads = createPads(scene, padLayer, press);
+    const padList = Object.values(pads);
+    let onPad = () => {};       // called with 'back' or 'home'
+    let hotPad = null;
 
     let mode = null;            // 'choose' | 'entry' | 'leaving' (a pick is opening the next level)
     let setKey = null;          // which set of blocks is on the table
@@ -98,6 +109,33 @@ export async function createLab({ canvas, labels }) {
         }
     }
 
+    // Press a pad like a button, then go where it leads. Works while holding a part too:
+    // the part is put back on the next level.
+    function press(pad) {
+        if (!pad.mesh.visible || steps.length || move) return;
+        if (reducedMotion) { onPad(pad.id); return; }
+        const p = pad.mesh.position;
+        const above = new THREE.Vector3(p.x, pad.rest + pad.top / 2 + 0.07, p.z);
+        const contact = new THREE.Vector3(p.x, pad.rest + pad.top / 2 + 0.001, p.z);
+        const pressed = contact.clone().setY(contact.y - 0.003);
+        steps = [
+            { to: above, dur: 0.6 },
+            { to: contact, dur: 0.25 },
+            { to: pressed, dur: 0.12, run: () => pressPad(pad, true) },
+            { to: above, dur: 0.35, run: () => { pressPad(pad, false); mode = 'leaving'; onPad(pad.id); } }
+        ];
+    }
+    function setHotPad(pad) {
+        if (pad === hotPad) return;
+        if (hotPad) hotPad.label.classList.remove('is-hot');
+        hotPad = pad;
+        if (hotPad) hotPad.label.classList.add('is-hot');
+    }
+    for (const pad of padList) {
+        pad.label.addEventListener('pointerenter', () => setHotPad(pad));
+        pad.label.addEventListener('pointerleave', () => setHotPad(null));
+    }
+
     // Bring the wanted block to the presenting spot (none when choosing), returning any other first.
     function plan() {
         if (mode === 'leaving' || steps.length || move || held === wanted) return;
@@ -135,11 +173,17 @@ export async function createLab({ canvas, labels }) {
         const hit = raycaster.intersectObjects(blocks.map(b => b.mesh), false)[0];
         return hit ? hit.object.userData.index : -1;
     }
+    function padAt() {
+        const hit = raycaster.intersectObjects(padList.filter(p => p.mesh.visible).map(p => p.mesh), false)[0];
+        return hit ? pads[hit.object.userData.pad] : null;
+    }
     canvas.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
         aim(e);
         pointerInside = true;
         setHot(blockAt());
+        setHotPad(hot < 0 ? padAt() : null);
+        if (hotPad) canvas.style.cursor = 'pointer';
         const p = new THREE.Vector3();
         if (raycaster.ray.intersectPlane(hoverPlane, p)) {
             const d = Math.hypot(p.x, p.z) || 1;
@@ -147,8 +191,14 @@ export async function createLab({ canvas, labels }) {
             pointerGoal.set(p.x * r / d, HOVER_HEIGHT, Math.max(p.z * r / d, -0.1));
         }
     });
-    canvas.addEventListener('pointerleave', () => { pointerInside = false; setHot(-1); });
-    canvas.addEventListener('click', e => { aim(e); const i = blockAt(); if (i >= 0) choose(i); });
+    canvas.addEventListener('pointerleave', () => { pointerInside = false; setHot(-1); setHotPad(null); });
+    canvas.addEventListener('click', e => {
+        aim(e);
+        const i = blockAt();
+        if (i >= 0) return choose(i);
+        const pad = padAt();
+        if (pad) press(pad);
+    });
 
     // ── loop ──
     let width = 1;
@@ -187,6 +237,9 @@ export async function createLab({ canvas, labels }) {
             goal.lerp(PRESENT, 1 - Math.exp(-dt * 4));
         } else if (mode === 'choose' && hot >= 0 && !steps.length) {
             goal.lerp(at(blocks[hot], top(blocks[hot]) + 0.06), 1 - Math.exp(-dt * 5));   // point at it
+        } else if (mode === 'choose' && hotPad && !steps.length) {
+            const p = hotPad.mesh.position;
+            goal.lerp(new THREE.Vector3(p.x, p.y + 0.07, p.z), 1 - Math.exp(-dt * 5));
         } else if (pointerInside && mode === 'choose') {
             goal.lerp(pointerGoal, 1 - Math.exp(-dt * 6));
         } else if (!reducedMotion) {
@@ -199,6 +252,7 @@ export async function createLab({ canvas, labels }) {
         stage.update(dt);
         renderer.render(scene, camera);
         placeLabels(blocks, camera, width, height);
+        placePadLabels(padList, camera, width, height);
     }
     function start() {
         if (running) return;
@@ -216,9 +270,13 @@ export async function createLab({ canvas, labels }) {
 
     return {
         // route: { level: 'choose' | 'entry', key, shape, items: [{ label }], index }
-        show(route, choose, back) {
+        // pad(id) is called when the Back or Home pad is pressed.
+        show(route, choose, back, pad) {
             onChoose = choose;
             onBack = back;
+            onPad = pad;
+            setPad(pads.back, !!route.up);
+            setPad(pads.home, route.trail.length > 1);      // Back already leads home one level down
             if (setKey !== route.key) fill(route.key, route.items, route.shape);
             mode = route.level;
             wanted = mode === 'entry' ? route.index : -1;

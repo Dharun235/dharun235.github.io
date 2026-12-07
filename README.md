@@ -13,7 +13,7 @@ shown at a time.
   (groups such as Portfolio / Hobby), `#/projects/portfolio` (entries), `#/projects/portfolio/3`
   (one entry, held by the arm). Sections without groups skip the group level.
 - `js/lab/`: the Three.js scene: `stage.js` (renderer, lights, table),
-  `robot.js` (UR5e model, vacuum gripper, inverse kinematics), `blocks.js`, `lab.js`.
+  `robot.js` (UR5e model, vacuum gripper, inverse kinematics), `blocks.js` (the parts), `pads.js` (Back / Home pads), `lab.js`.
 - `css/site.css`, `css/sections.css`: styles.
 - `assets/models/ur5e.glb`: the robot, built by `tools/build-robot.mjs` from the
   [MuJoCo Menagerie UR5e model](https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e)
