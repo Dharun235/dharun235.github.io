@@ -172,6 +172,10 @@ export function startRouter({ onChange }) {
             title.textContent = route.name;
             title.hidden = many;
             body.innerHTML = route.entry.html;
+            // An element marked data-beside-title (the About photo) sits on the title's line.
+            const side = body.querySelector('[data-beside-title]');
+            title.classList.toggle('has-side', !!side);
+            if (side) title.append(side);
 
             const wasOpen = document.body.classList.contains('mode-section');
             document.body.classList.add('mode-section');

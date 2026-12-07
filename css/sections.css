@@ -194,13 +194,19 @@
     font-size: 1rem;
 }
 
-/* about: portrait above the text */
+/* about: portrait on the title's line, to the right */
+.view-title.has-side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
 .about-photo {
-    display: block;
-    width: 7.5rem;
-    height: 7.5rem;
+    flex: none;
+    width: 6.5rem;
+    height: 6.5rem;
     object-fit: cover;
     border-radius: 50%;
     border: 1px solid var(--faint);
-    margin-bottom: 1.8rem;
 }
