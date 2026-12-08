@@ -48,6 +48,17 @@
         <a class="project-link" href="MasterThesisReport.pdf" target="_blank" rel="noopener">↗ Master's thesis report</a>
     </div>
 </div>
+<div class="project-item">
+    <div class="project-title">Robust Reinforcement Learning for Mobile Robot Navigation</div>
+    <div class="project-desc">
+        <ul>
+            <li>Developed a multi-agent reinforcement learning framework to improve autonomous robot navigation in dynamic and adversarial environments. Explored TD3 and SAC with learned adversaries, competence-gated training, and experience replay. Evaluated against classical pure-pursuit and static baselines across nine simulated environments, achieving up to 87% navigation success and demonstrating improved robustness through adversarial training.</li>
+        </ul>
+    </div>
+    <div class="project-links">
+        <a class="project-link" href="RobustRLReport.pdf" target="_blank" rel="noopener">↗ Report</a>
+    </div>
+</div>
 <div class="skills-label proj-label proj-label-next">Portfolio Projects</div>
 <div class="project-item">
     <div class="project-title">GulliView — Vision-Based Localization for Autonomous Vehicles</div>
@@ -61,17 +72,6 @@
     <div class="project-links">
         <a class="project-link" href="https://github.com/5355-ROStig/GulliView"
             target="_blank" rel="noopener">↗ GitHub</a>
-    </div>
-</div>
-<div class="project-item">
-    <div class="project-title">Robust Reinforcement Learning for Mobile Robot Navigation</div>
-    <div class="project-desc">
-        <ul>
-            <li>Developed a multi-agent reinforcement learning framework to improve autonomous robot navigation in dynamic and adversarial environments. Explored TD3 and SAC with learned adversaries, competence-gated training, and experience replay. Evaluated against classical pure-pursuit and static baselines across nine simulated environments, achieving up to 87% navigation success and demonstrating improved robustness through adversarial training.</li>
-        </ul>
-    </div>
-    <div class="project-links">
-        <a class="project-link" href="RobustRLReport.pdf" target="_blank" rel="noopener">↗ Report</a>
     </div>
 </div>
 <div class="project-item">
@@ -198,10 +198,14 @@
     <div class="project-title">Desktop Robotic Arm</div>
     <div class="project-desc">
         <ul>
-            <li>Simulated SO-101 arm with a wrist camera in MuJoCo that follows plain-language commands such
-                as "put the toy lion on the orange saucer", running on a laptop.</li>
-            <li>Small pretrained models read the command and find the objects; geometry and sensor checks do
-                the rest. Usable from a web page, the terminal or a dora-rs dataflow with Rerun.</li>
+            <li>Simulated SO-101 arm in MuJoCo that follows plain-language commands such as "put the toy lion
+                on the orange saucer", deciding only from its wrist RGB-D camera and gripper load.</li>
+            <li>GLiNER2 parses the command (62 of 65 test commands right, 230 ms); depth segments named by
+                SigLIP2, with YOLOE as fallback, find the objects; grounding, inverse kinematics and a
+                closed-loop check (re-look, grip load, drop watch, up to 3 retries) do the rest.</li>
+            <li>Placed objects within 6 mm in tests, refuses blocked or unknown targets, and asks "which?" when
+                two objects match. Runs on a laptop from a web page, the terminal or a dora-rs dataflow
+                with Rerun.</li>
         </ul>
     </div>
     <div class="project-links">
