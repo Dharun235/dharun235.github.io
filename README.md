@@ -10,11 +10,13 @@ shown at a time.
 - `sections/*.html`: the content of each section, loaded on demand.
 - `js/sections.js`: the list and order of sections, and the part shape used for each.
 - `js/router.js`: hash routes. Each level is a table of parts: `#/` (sections), `#/projects`
-  (groups such as Portfolio / Hobby), `#/projects/portfolio` (entries), `#/projects/portfolio/3`
+  (groups such as Featured / Portfolio / Hobby), `#/projects/portfolio` (entries), `#/projects/portfolio/3`
   (one entry, held by the arm). Sections without groups skip the group level.
 - `js/lab/`: the Three.js scene: `stage.js` (renderer, lights, table),
   `robot.js` (UR5e model, vacuum gripper, inverse kinematics), `blocks.js` (the parts), `pads.js` (Back / Home pads), `lab.js`.
-- `css/site.css`, `css/sections.css`: styles.
+- `cv.html`: every section on one plain page, no JavaScript (linked as "Plain CV" in the top bar).
+  Generated from `sections/*.html` by `node tools/build-cv.mjs`; rerun it after editing a section.
+- `css/site.css`, `css/sections.css`, `css/cv.css`: styles.
 - `assets/models/ur5e.glb`: the robot, built by `tools/build-robot.mjs` from the
   [MuJoCo Menagerie UR5e model](https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e)
   (BSD-3-Clause, see `assets/models/LICENSE-ur5e.txt`).

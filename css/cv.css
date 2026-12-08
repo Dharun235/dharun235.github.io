@@ -1,0 +1,139 @@
+/* Plain CV page (cv.html): every section on one page, no 3D lab. */
+.cv {
+    width: min(100% - 2 * var(--gutter), 46rem);
+    margin: 0 auto;
+    padding: 4rem 0 5rem;
+}
+
+.cv a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.cv a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cv-top {
+    display: flex;
+    gap: 1.6rem;
+    align-items: center;
+    padding-bottom: 2.4rem;
+}
+
+.cv-photo {
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+}
+
+.cv-name {
+    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.cv-role {
+    margin-top: 0.35rem;
+    color: var(--muted);
+}
+
+.cv-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin-top: 0.7rem;
+    font: 400 0.82rem/1.5 var(--mono);
+}
+
+.cv-section {
+    padding-top: 2.8rem;
+}
+
+.cv-heading {
+    margin-bottom: 0.4rem;
+    font: 500 0.8rem/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.cv .about-text {
+    font-size: 1.05rem;
+}
+
+/* the experience and project group labels read as sub-headings here */
+.cv .proj-label {
+    margin: 1.4rem 0 0.2rem;
+    color: var(--text);
+}
+
+.cv .proj-label + .exp-item,
+.cv .proj-label + .project-item {
+    border-top: 0;
+}
+
+.cv .project-title,
+.cv .exp-role,
+.cv .award-title,
+.cv .cert-title,
+.cv .vol-role,
+.cv .edu-school {
+    font-size: 1.12rem;
+    font-weight: 600;
+}
+
+.cv .skills-category {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 0.3rem 1.2rem;
+    padding: 0.9rem 0;
+}
+
+@media (max-width: 600px) {
+    .cv {
+        padding-top: 2.4rem;
+    }
+
+    .cv-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .cv-photo {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .cv .skills-category {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    :root {
+        --bg: #fff;
+        --text: #111;
+        --muted: #555;
+        --faint: #ddd;
+        --accent: #1d4f7a;
+    }
+
+    .cv {
+        padding: 0;
+    }
+
+    .cv-section {
+        break-inside: auto;
+    }
+
+    .cv .project-item,
+    .cv .exp-item {
+        break-inside: avoid;
+    }
+}

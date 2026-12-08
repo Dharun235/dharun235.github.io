@@ -60,7 +60,14 @@ a {
     pointer-events: auto;
 }
 
+.bar-links {
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+}
+
 .bar-name,
+.bar-cv,
 .bar-index {
     font: 500 0.82rem/1 var(--mono);
     letter-spacing: 0.04em;
@@ -72,10 +79,12 @@ a {
     padding: 0.4rem 0;
 }
 
+.bar-cv,
 .bar-index {
     color: var(--muted);
 }
 
+.bar-cv:hover,
 .bar-index:hover,
 .bar-name:hover {
     color: var(--accent);
