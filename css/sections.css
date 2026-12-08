@@ -179,6 +179,12 @@
     gap: 0.25rem 1.1rem;
 }
 
+.skills-also {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
 .skill-tag {
     font-size: 0.95rem;
     color: var(--text);

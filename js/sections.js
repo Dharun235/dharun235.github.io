@@ -11,7 +11,6 @@ export const SECTIONS = [
     { id: 'open-source', shape: 'cube', title: 'Open Source', block: true },
     { id: 'competitions', shape: 'cylinder', title: 'Competitions', block: true },
     { id: 'certifications', shape: 'cube', title: 'Certifications' },
-    { id: 'awards', shape: 'hex', title: 'Awards' },
     { id: 'extracurricular', shape: 'cylinder', title: 'Extracurricular' },
     { id: 'contact', title: 'Contact', block: true, single: true }
 ];
