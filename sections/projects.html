@@ -9,8 +9,8 @@
             <li>Built a pipeline of FastHaMeR/MANO hand estimation, object-pose tracking, camera
                 calibration, arm–waist inverse kinematics, and position control with per-finger contact
                 feedback.</li>
-            <li>Verified results with pose, contact and placement checks and an independent replay of the
-                complete motor stream.</li>
+            <li>In simulation, the robot turns the object 121° and places it within 5 mm of the adapted
+                target, checked by an independent replay of the complete motor stream.</li>
         </ul>
     </div>
     <div class="project-links">
@@ -22,9 +22,10 @@
     <div class="project-title">Autonomous Mini-Truck — Einride × Chalmers AI Challenge</div>
     <div class="project-desc">
         <ul>
-            <li>Built the ROS 2 Jazzy driving stack for an autonomous mini-truck that mapped an arena by
-                teleoperation and was then dispatched dock to dock by Einride's Saga AI.</li>
-            <li>slam_toolbox mapping, Nav2 with NavFn and MPPI, opennav docking, Isaac ROS AprilTag detection
+            <li>Built, in a five-person team, the ROS 2 Jazzy driving stack for an autonomous mini-truck that
+                mapped an arena by teleoperation and was then dispatched dock to dock by Einride's Saga AI.</li>
+            <li>Developed the mission planning, docking, dock mapping and AprilTag localization.</li>
+            <li>The full stack combines slam_toolbox mapping, Nav2 with NavFn and MPPI, opennav docking, Isaac ROS AprilTag detection
                 on a Jetson, and perception for other robots and low obstacles.</li>
             <li>Placed 2nd of 4 teams (750 points) at the Einride × Chalmers AI Society AI Challenge 2026.</li>
         </ul>
@@ -42,10 +43,33 @@
                 physical state of a Pulsed Gas Metal Arc Welding process.</li>
             <li>Extracted wire, weld-pool, droplet and spatter features from high-speed video,
                 synchronized them with electrical measurements, and evaluated soft-sensing models.</li>
+            <li>Estimated weld geometry from electrical signals with 0.68 mm RMSE (R² = 0.71) on test data,
+                against 1.12 mm for an ARX baseline. Two-person thesis at ESAB.</li>
         </ul>
     </div>
     <div class="project-links">
         <a class="project-link" href="MasterThesisReport.pdf" target="_blank" rel="noopener">↗ Master's thesis report</a>
+        <a class="project-link" href="https://github.com/Dharun235/welding-process-monitoring"
+            target="_blank" rel="noopener">↗ GitHub</a>
+    </div>
+</div>
+<div class="project-item">
+    <div class="project-title">Basement Membrane Segmentation in Electron Microscopy</div>
+    <div class="project-desc">
+        <ul>
+            <li>Fine-tuned a kidney-pretrained segmentation network in PyTorch on only 6 annotated lung TEM
+                images, so that membrane thickness and gaps can be measured automatically.</li>
+            <li>Found 93% of the expert-marked membrane on 3 test images, with a mean Dice score of 0.65. A standard
+                U-Net trained on the same images found 53%.</li>
+            <li>Developed the segmentation model in a three-person team at the ML for Microscopy
+                Hackathon 2026.</li>
+        </ul>
+    </div>
+    <div class="project-links">
+        <a class="project-link" href="https://github.com/Dharun235/mic-hackathon-team3-basement-membrane"
+            target="_blank" rel="noopener">↗ GitHub</a>
+        <a class="project-link" href="https://www.youtube.com/watch?v=z3mS2kASDW4"
+            target="_blank" rel="noopener">↗ Video</a>
     </div>
 </div>
 <div class="project-item">
@@ -94,10 +118,14 @@
         <ul>
             <li>Developed a five-flex-sensor smart glove for gesture, sign and binary-coded
                 communication, evaluating multiple classical machine-learning classifiers.</li>
+            <li>Collected data from 100 volunteers and raised accuracy on 32 gestures from 79% (rule-based) to
+                91% (Extra Trees).</li>
+            <li>The glove design was published at IEEE INDICON 2024.</li>
         </ul>
     </div>
     <div class="project-links">
         <a class="project-link" href="B.TechDissertationReport.pdf" target="_blank" rel="noopener">↗ Dissertation report</a>
+        <a class="project-link" href="https://doi.org/10.1109/INDICON63790.2024.10958541" target="_blank" rel="noopener">↗ IEEE paper</a>
         <a class="project-link" href="https://github.com/Dharun235/SHWASI" target="_blank" rel="noopener">↗ GitHub</a>
     </div>
 </div>
@@ -168,8 +196,8 @@
     <div class="project-title">ROS 2 Agent</div>
     <div class="project-desc">
         <ul>
-            <li>Goal-driven ROS 2 inspection agent with a web UI, using Ollama for planning and tool search and MCP
-                to run read-only ROS 2 queries.</li>
+            <li>LangGraph agent with a web UI that inspects live ROS 2 systems from plain-language requests, using
+                a local LLM through Ollama, human-approved plans and an MCP server with over 40 ROS 2 tools.</li>
             <li>Stores run state in SQLite and traces agent runs with Phoenix.</li>
         </ul>
     </div>
