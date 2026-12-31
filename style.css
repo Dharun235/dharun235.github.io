@@ -1,0 +1,172 @@
+@font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --mist: #f0f3f2;
+    --ink: #1d2b26;
+    --moss: #54645d;
+    --spruce: #25443a;
+    --camel: #c99a5b;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+    background: var(--mist);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+body > * {
+    width: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+}
+
+a { color: inherit; text-decoration-color: var(--camel); text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--spruce); outline-offset: 4px; }
+
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 2rem; line-height: 1.15; }
+h3 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -.01em; }
+ul { list-style: none; padding: 0; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.links a { padding-block: .6rem; }
+
+/* Top: who, and the arm that points to each section */
+.top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+    align-items: end;
+    padding-block: 5rem 6rem;
+}
+.top h1 a { text-decoration: none; }
+.top h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.03; letter-spacing: -.035em; }
+.top p { max-width: 27rem; margin-block: 1.5rem; }
+
+.table { display: block; width: 100%; overflow: visible; touch-action: manipulation; }
+.table text { font-size: 24px; font-weight: 500; text-anchor: middle; fill: var(--ink); }
+.table a { outline-offset: 2px; }
+.table a:hover text, .table a:focus-visible text { text-decoration: underline; text-decoration-color: var(--camel); }
+.table [aria-current] text { font-weight: 700; }
+.table .hit { fill: transparent; }
+.link { stroke: var(--spruce); stroke-linecap: round; }
+.joint { fill: var(--mist); }
+.finger { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+
+/* One section at a time, chosen with the arm */
+section { padding-bottom: 1.25rem; scroll-margin-top: 20rem; }
+section > h2 { margin-bottom: 1.25rem; }
+section:not(.on) { display: none; }
+:root:not([data-view="now"]) .top p { display: none; }
+:root:not([data-view="now"]) .top .links { margin-top: .9rem; }
+
+/* What I'm doing now */
+.now { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem 3rem; }
+.now h3 { margin-bottom: .35rem; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+.projects .media { margin-bottom: 1rem; }
+.projects p { max-width: 32rem; margin-block: .4rem .2rem; }
+
+/* Education: two large pictures, courses below */
+.wide-pair { grid-template-columns: 1fr 1fr; }
+.wide-pair .media { aspect-ratio: 2; }
+.courses { margin-top: 1.5rem; }
+.credit { margin-top: 1.5rem; color: var(--moss); font-size: .9375rem; }
+
+.media { position: relative; aspect-ratio: 4 / 3; background: #fff; overflow: hidden; }
+.media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media button {
+    position: absolute;
+    right: .6rem;
+    bottom: .6rem;
+    padding: .7rem 1rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--mist);
+    color: var(--ink);
+    font: inherit;
+    font-size: .9375rem;
+    cursor: pointer;
+}
+
+/* With a mouse, clips play on hover, so the button only shows then */
+@media (hover: hover) {
+    .media button { opacity: 0; transition: opacity .2s; }
+    li:hover > .media button, .media button:focus-visible { opacity: 1; }
+}
+
+/* Free-time projects: the invite, then the list in two columns */
+.invite { margin-bottom: 1.75rem; }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 3rem; }
+
+/* Experience, open source, education */
+.rows li { display: grid; grid-template-columns: 1fr 2fr; column-gap: 3rem; padding-block: .5rem; }
+.rows li:first-child { padding-top: 0; }
+.rows span, .projects span { color: var(--moss); }
+.rows p { max-width: 44rem; }
+
+.about { display: grid; grid-template-columns: 20rem 1fr; gap: 3rem; align-items: center; }
+.about img { width: 100%; height: auto; }
+.about p { max-width: 42rem; }
+.about p + p { margin-top: 1rem; }
+
+/* Desktop: name and arm stay on top, the open section scrolls under them */
+@media (min-width: 62rem) {
+    .top {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        align-items: center;
+        padding-block: 1.25rem 1rem;
+        background: var(--mist);
+    }
+    main { padding-top: 1rem; }
+    [data-view="now"] main { padding-top: 0; }
+    :root:not([data-view="now"]) .top h1 { font-size: min(2.1rem, 2.9vw); }
+
+    /* Start page: fills the screen, with Currently at the bottom */
+    [data-view="now"] body { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; }
+    [data-view="now"] section { padding-bottom: clamp(1rem, 7dvh, 5rem); }
+    [data-view="now"] h2 { margin-bottom: 1.5rem; font-size: 1.75rem; }
+}
+
+/* Small laptops: tighten the start page so it still fits */
+@media (min-width: 62rem) and (max-height: 48rem) {
+    [data-view="now"] .top { padding-block: 1rem; }
+    [data-view="now"] .top p { margin-block: .8rem; }
+    [data-view="now"] .top h1 { font-size: 3.25rem; }
+    [data-view="now"] h2 { margin-bottom: .9rem; }
+}
+
+/* Phones and tablets: the page scrolls, the arm stays on top as the menu */
+@media (max-width: 61.99rem) {
+    .top { display: contents; }
+    .top > div { padding-block: 1.5rem .75rem; }
+    .top > div, .table { width: calc(100% - 2.5rem); max-width: 40rem; margin-inline: 1.25rem; }
+    .top h1 { font-size: clamp(1.25rem, 6.9vw, 2.75rem); }
+    .top p { margin-block: .9rem; }
+    .table { position: sticky; top: 0; z-index: 1; background: var(--mist); box-shadow: 20rem 0 var(--mist); }
+    h2 { font-size: 1.875rem; }
+    section { padding-bottom: 2.5rem; scroll-margin-top: 13rem; }
+    section > h2 { margin-bottom: 1.25rem; }
+    main { padding-top: 1.5rem; }
+    .projects { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
+    .rows li, .about { grid-template-columns: 1fr; row-gap: .3rem; }
+    .about { row-gap: 1.5rem; }
+    .about img { max-width: 16rem; }
+}
+
+@media (max-width: 34rem) {
+    .projects, .more { grid-template-columns: 1fr; }
+    .table { width: calc(100% - 1rem); margin-inline: .5rem; aspect-ratio: 1100 / 442; }
+    .table text { font-size: 34px; }
+}

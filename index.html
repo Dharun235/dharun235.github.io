@@ -1,74 +1,504 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-view="now">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Dharunkumar Senthilkumar · Computer Vision &amp; Robotics | MSc, Chalmers</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dharunkumar Senthilkumar, machine learning and robotics</title>
     <meta name="description"
-        content="Dharunkumar Senthilkumar: computer vision and robotics engineer, MSc in Systems, Control and Mechatronics from Chalmers.">
-    <meta name="theme-color" content="#0c0d0f">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-            }
-        }
-    </script>
-    <script type="module" src="js/main.js"></script>
+        content="Machine learning and robotics engineer in Gothenburg, MSc from Chalmers. Looking for a full-time, early-career role in Sweden.">
+    <meta name="theme-color" content="#f0f3f2">
+    <meta property="og:title" content="Dharunkumar Senthilkumar">
+    <meta property="og:description" content="Machine learning and robotics engineer in Gothenburg, MSc from Chalmers.">
+    <meta property="og:image" content="https://dharun235.github.io/photo1.jpeg">
+    <meta property="og:url" content="https://dharun235.github.io/">
+    <link rel="canonical" href="https://dharun235.github.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
 </head>
 
 <body>
-    <header class="bar">
-        <a class="bar-name" href="#/">Dharunkumar Senthilkumar</a>
-        <span class="bar-links">
-            <a class="bar-cv" href="cv.html">Plain CV</a>
-            <button class="bar-index" type="button" aria-expanded="false" aria-controls="index">Index</button>
-        </span>
+    <header class="top">
+        <div>
+            <h1><a href="#now">Dharunkumar Senthilkumar</a></h1>
+            <p>I build machine learning and robotics systems that work with cameras, sensors and real hardware.
+                Based in Gothenburg, and looking for a full-time, early-career role in Sweden.</p>
+            <p class="hint">Pick a block and the arm takes you there.</p>
+            <nav class="links" aria-label="Contact">
+                <a href="mailto:dharunkumar.senthilkumar9@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/dharun-kumar20/">LinkedIn</a>
+                <a href="https://github.com/Dharun235">GitHub</a>
+            </nav>
+        </div>
+
+        <!-- The blocks are the site menu. main.js moves the arm. -->
+        <svg class="table" viewBox="0 8 1100 412" preserveAspectRatio="xMidYMin" role="navigation" aria-label="Sections">
+            <a href="#projects" data-x="70" aria-label="Projects">
+                <rect class="hit" x="0" y="270" width="157" height="150" />
+                <g transform="translate(70)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#e2c796" /></g>
+                <text x="70" y="384">Projects</text>
+            </a>
+            <a href="#experience" data-x="245" aria-label="Experience">
+                <rect class="hit" x="157" y="270" width="182" height="150" />
+                <g transform="translate(245)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#c99a5b" /></g>
+                <text x="245" y="384">Experience</text>
+            </a>
+            <a href="#education" data-x="433" aria-label="Education">
+                <rect class="hit" x="339" y="270" width="176" height="150" />
+                <g transform="translate(433)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#b27f68" /></g>
+                <text x="433" y="384">Education</text>
+            </a>
+            <a href="#free-time" data-x="598" aria-label="Build with me">
+                <rect class="hit" x="515" y="270" width="153" height="150" />
+                <g transform="translate(598)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#a9b99a" /></g>
+                <text x="598" y="384">Build<tspan x="598" dy="1.15em">with me</tspan></text>
+            </a>
+            <a href="#open-source" data-x="738" aria-label="Open source">
+                <rect class="hit" x="668" y="270" width="145" height="150" />
+                <g transform="translate(738)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#8fa9b5" /></g>
+                <text x="738" y="384">Open<tspan x="738" dy="1.15em">source</tspan></text>
+            </a>
+            <a href="#publications" data-x="889" aria-label="Activities">
+                <rect class="hit" x="813" y="270" width="148" height="150" />
+                <g transform="translate(889)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#bdb9ae" /></g>
+                <text x="889" y="384">Activities</text>
+            </a>
+            <a href="#about" data-x="1034" aria-label="About">
+                <rect class="hit" x="961" y="270" width="139" height="150" />
+                <g transform="translate(1034)"><rect x="-25" y="290" width="50" height="60" rx="2" fill="#7d9187" /></g>
+                <text x="1034" y="384">About</text>
+            </a>
+            <g aria-hidden="true" pointer-events="none">
+                <path d="M0 351H1100" stroke="#1d2b26" stroke-width="2" />
+                <path d="M481 350V318a34 34 0 0 1 68 0V350Z" fill="#25443a" />
+                <path id="upper" class="link" stroke-width="36" />
+                <path id="fore" class="link" stroke-width="26" />
+                <circle class="joint" cx="515" cy="292" r="9" />
+                <circle id="elbow" class="joint" r="7" />
+                <g id="hand">
+                    <path id="fingers" class="finger" fill="none" />
+                    <circle r="17" fill="#25443a" />
+                    <circle class="joint" r="5" />
+                </g>
+            </g>
+        </svg>
     </header>
 
-    <!-- Home: the robot lab. Each block on the table opens one section. -->
-    <div class="lab" id="lab">
-        <canvas class="lab-canvas" id="labCanvas" aria-hidden="true"></canvas>
-        <div class="lab-labels" id="labLabels"></div>
-        <div class="lab-caption">
-            <p class="lab-role" id="labRole">Computer Vision &amp; Robotics · MSc, Chalmers</p>
-            <p class="lab-hint" id="labHint">Loading the robot…</p>
-        </div>
-    </div>
+    <main>
+        <section id="now">
+            <h2>Currently</h2>
+            <ul class="now">
+                <li>
+                    <h3>ManoMotion</h3>
+                    <p>Training small, real-time models to spot work gloves, and generating the gloves we have no photos of.
+                    </p>
+                </li>
+                <li>
+                    <h3>InfiniTor</h3>
+                    <p>Getting a 3D printer to run on its own: touchscreen app, controller setup and motors.</p>
+                </li>
+                <li>
+                    <h3>Open source</h3>
+                    <p>Working on a <a href="https://github.com/NVIDIA/raft/issues/3253">solver bug in NVIDIA RAFT</a>, the
+                        library behind cuML.</p>
+                </li>
+                <li>
+                    <h3>Competitions</h3>
+                    <p>Reading football plays from player tracking (SoccerNet 2027) and spotting vehicles through
+                        optical fibre (OFC 2027).</p>
+                </li>
+            </ul>
+        </section>
 
-    <!-- One section at a time, loaded from sections/<id>.html. -->
-    <main class="view" id="view" hidden>
-        <div class="view-head">
-            <p class="view-trail" id="viewTrail"></p>
-            <span class="view-pager" id="viewPager">
-                <a class="view-arrow" id="viewPrevArrow" href="#/" aria-label="Previous">‹</a>
-                <span class="view-count" id="viewCount"></span>
-                <a class="view-arrow" id="viewNextArrow" href="#/" aria-label="Next">›</a>
-            </span>
-        </div>
-        <h1 class="view-title" id="viewTitle"></h1>
-        <div class="view-body" id="viewBody"></div>
-        <p class="view-keys" id="viewKeys"></p>
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul class="projects">
+                <li>
+                    <div class="media">
+                        <video src="media/mini-truck.mp4" poster="media/mini-truck.webp" muted loop playsinline preload="none"
+                            aria-label="Map view of a real run: the truck, in green, drives from dock B to dock F between lidar walls"></video>
+                    </div>
+                    <div>
+                        <h3>Autonomous mini-truck</h3>
+                        <p>Maps an arena once, then drives itself from dock to dock. I did mission planning, docking and localization. Second place at the Einride challenge.</p>
+                        <div class="links"><a href="https://github.com/AdyuthHisham/autonomous-mini-truck">Code</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <video src="media/welding.mp4" poster="media/welding.webp" muted loop playsinline preload="none"
+                            aria-label="Wire, droplet and weld pool detected step by step in high-speed welding frames"></video>
+                    </div>
+                    <div>
+                        <h3>Master’s thesis: welding from video</h3>
+                        <p>With ESAB. Tracks wire, droplets and weld pool in high-speed video, and estimates weld shape from electrical signals with an RMSE of 0.68 mm.</p>
+                        <div class="links"><a href="MasterThesisReport.pdf">Thesis</a><a href="https://github.com/Dharun235/welding-process-monitoring">Code</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <img src="media/smart-glove.webp" width="381" height="335" loading="lazy"
+                            alt="Glove with flex sensors wired to an Arduino, and a phone showing the words Good morning">
+                    </div>
+                    <div>
+                        <h3>Bachelor’s thesis: a glove that speaks</h3>
+                        <p>Flex sensors turn hand signs into text and speech. Trained on data from 100 volunteers, it gets 91% of 32 gestures right.</p>
+                        <div class="links"><a href="B.TechDissertationReport.pdf">Thesis</a><a href="https://doi.org/10.1109/INDICON63790.2024.10958541">Paper</a><a href="https://github.com/Dharun235/SHWASI">Code</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <img src="media/robust-rl.webp" width="960" height="515" loading="lazy"
+                            alt="Simulated map with the robot, its adversary, their sensor rays and obstacles">
+                    </div>
+                    <div>
+                        <h3>Navigation against an adversary</h3>
+                        <p>A second agent learns to get in the way, so the robot learns to cope. Up to 87% success in simulation.</p>
+                        <div class="links"><a href="RobustRLReport.pdf">Report</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <video src="media/membrane.mp4" poster="media/membrane.webp" muted loop playsinline preload="none"
+                            aria-label="Lung tissue micrograph with the membrane marked and its thickness measured"></video>
+                    </div>
+                    <div>
+                        <h3>Membranes in electron microscopy</h3>
+                        <p>A model made for kidney tissue, fine-tuned on six lung images. It finds 93% of the membrane that experts marked.</p>
+                        <div class="links"><a href="https://github.com/Dharun235/mic-hackathon-team3-basement-membrane">Code</a><a href="https://www.youtube.com/watch?v=z3mS2kASDW4">Video</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <img src="media/flapping-drone.webp" width="640" height="480" loading="lazy"
+                            alt="Flapping-wing prototype on a scale, with coloured lights on the wing for tracking">
+                    </div>
+                    <div>
+                        <h3>Flapping-wing drone</h3>
+                        <p>Built the electronics, measured lift for different wings, and tracked the wingbeat with a camera.</p>
+                        <div class="links"><a href="Report_UAV.pdf">Report</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <img src="media/sensor-fusion.webp" width="800" height="600" loading="lazy"
+                            alt="Lidar scan of a street, coloured by height">
+                    </div>
+                    <div>
+                        <h3>Sensor fusion</h3>
+                        <p>Tracks cars in 3D by combining camera and lidar with a Kalman filter, on Waymo driving data.</p>
+                        <div class="links"><a href="https://github.com/Dharun235/sensor-fusion-and-non-linear-filtering-project">Code</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <img src="media/crazyflie.webp" width="533" height="400" loading="lazy"
+                            alt="A Crazyflie, a palm-sized quadrotor">
+                    </div>
+                    <div>
+                        <h3>Quadrotor control</h3>
+                        <p>Keeps a palm-sized Crazyflie steady with LQR, in simulation and on the real drone.</p>
+                        <div class="links"><a href="QuadrotorControlReport.pdf">Report</a></div>
+                    </div>
+                </li>
+            </ul>
+            <p class="credit">Crazyflie photo, cropped:
+                <a href="https://www.bitcraze.io/2019/07/crazyflie-2-1-back-in-stock/">Bitcraze</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
+        </section>
+
+        <section id="free-time">
+            <h2>Build with me</h2>
+            <p class="invite">These are my free-time projects. If one looks fun, come and build it with me. Beginners are welcome,
+                    and so are new ideas.</p>
+            <ul class="more">
+                <li>
+                    <h3><a href="https://github.com/Dharun235/motodesk">MotoDesk</a></h3>
+                    <p>Answers a showroom’s calls and switches language mid-call.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/video-guided-dexterous-manipulation">Humanoid hand</a></h3>
+                    <p>Turns phone video of a hand into humanoid motion, without a VLA.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/desktop-robotic-arm">Desktop robot arm</a></h3>
+                    <p>Follows plain-language commands on a Mac, without a VLA.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/trailscope">Trailscope</a></h3>
+                    <p>Places wild animals on a map from ordinary trail-camera photos.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/tamil-fingerspelling-assistant">Tamil fingerspelling</a></h3>
+                    <p>Writes Tamil from hand signs, live from a webcam.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/easy-mask">easy-mask</a></h3>
+                    <p>Masks an object through a whole video in a few clicks, fully offline.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/ros-agent">ROS 2 agent</a></h3>
+                    <p>Plans checks on a running robot, and asks before running them.</p>
+                </li>
+                <li>
+                    <h3><a href="https://github.com/Dharun235/Vexa">Vexa</a></h3>
+                    <p>A programming language where vision code reads like a question.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>Machine Learning Engineer, ManoMotion</h3>
+                        <span>Internship, Nov 2026 to now</span>
+                    </div>
+                    <p>Glove segmentation with SAM 2, and synthetic glove images from diffusion models to improve
+                        detection.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Product Development Engineer, InfiniTor</h3>
+                        <span>Part-time, Aug 2026 to now</span>
+                    </div>
+                    <p>Software, electronics, firmware and motor control for an autonomous 3D printer.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Project Assistant, Chalmers</h3>
+                        <span>Part-time, Jun to Nov 2026</span>
+                    </div>
+                    <p>Tracked insect wings with SAM 2 and optical flow, and read spider and ant heartbeats from video. <a
+                            href="https://github.com/Dharun235/insect-wing-tracking">Code</a></p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Master’s thesis, ESAB</h3>
+                        <span>Full-time, Jan to Jun 2026</span>
+                    </div>
+                    <p>Computer vision and soft sensing for adaptive welding control.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Research Assistant, 202Q-lab</h3>
+                        <span>Part-time, Jan to Jun 2026</span>
+                    </div>
+                    <p>Moved the lab’s database from MongoDB to Elasticsearch and built a web interface for it.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Teaching Assistant, Chalmers</h3>
+                        <span>Part-time, Sep to Nov 2025</span>
+                    </div>
+                    <p>Discrete mathematics.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Research Assistant, Chalmers</h3>
+                        <span>Part-time, Dec 2024 to Sep 2025</span>
+                    </div>
+                    <p>Gave Pepper and Misty robots people detection and distance estimation, and let Pepper hold a
+                        conversation through Gemini.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <ul class="projects wide-pair">
+                <li>
+                    <div class="media">
+                        <img src="media/chalmers.webp" width="960" height="640" loading="lazy" alt="The brick entrance to Chalmers in Gothenburg">
+                    </div>
+                    <div>
+                        <h3>MSc, Systems, Control and Mechatronics</h3>
+                        <span>Chalmers, Gothenburg, 2024 to 2026</span>
+                        <p>Robotics, control and machine learning, ending with a thesis on welding at ESAB.</p>
+                        <div class="links"><a href="MasterThesisReport.pdf">Thesis</a></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="media">
+                        <img src="media/amrita.webp" width="901" height="601" loading="lazy" alt="Garden and main building at Amrita in Coimbatore">
+                    </div>
+                    <div>
+                        <h3>BTech, Electronics and Communication</h3>
+                        <span>Amrita, Coimbatore, 2020 to 2024</span>
+                        <p>Electronics and sensors, ending with a thesis on a glove that turns hand signs into speech.</p>
+                        <div class="links"><a href="B.TechDissertationReport.pdf">Thesis</a></div>
+                    </div>
+                </li>
+            </ul>
+            <ul class="rows courses">
+                <li>
+                    <div>
+                        <h3><a href="https://confirm.udacity.com/e/85cf408c-fb47-11ee-8239-03ace4d6a5ee">Self-Driving Car Engineer</a></h3>
+                        <span>Udacity Nanodegree</span>
+                    </div>
+                    <p>Object detection, sensor fusion, localization, motion planning and control.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/PCN70M8X13RD">AI Engineering</a></h3>
+                        <span>IBM Professional Certificate</span>
+                    </div>
+                </li>
+            </ul>
+            <p class="credit">Campus photos, cropped:
+                <a href="https://commons.wikimedia.org/wiki/File:Chalmers_University_of_Technology_2026.jpg">Chalmers</a> by Adrian Grycuk (<a href="https://creativecommons.org/licenses/by/3.0/pl/deed.en">CC BY 3.0 PL</a>) and
+                <a href="https://commons.wikimedia.org/wiki/File:Amrita_Vishwa_Vidyapeetham_coimbatore_campus.jpg">Amrita</a> by Wikimedia user Manhardas_in (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+        </section>
+
+        <section id="open-source">
+            <h2>Open source</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3><a href="https://github.com/syswonder/robonix/pull/551">Robonix</a></h3>
+                        <span>Merged, Dec 2026</span>
+                    </div>
+                    <p>A robot chassis now reports a cancelled move correctly while it waits for its final motion.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://github.com/stumpy-dev/stumpy/pull/1248">STUMPY</a></h3>
+                        <span>Merged, Dec 2026</span>
+                    </div>
+                    <p>Tutorial that reproduces a paper on finding anomalies shared by several time series.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://github.com/naturerobots/move_base_flex/pull/420">Move Base Flex</a></h3>
+                        <span>In review</span>
+                    </div>
+                    <p>Fix for replanning in this ROS 2 navigation framework.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://github.com/torchgeo/torchgeo/pull/4390">TorchGeo</a></h3>
+                        <span>In review</span>
+                    </div>
+                    <p>Working downloads for the Substation satellite dataset.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://github.com/scipy/scipy/pull/26498">SciPy</a></h3>
+                        <span>In review</span>
+                    </div>
+                    <p>Tests for a signal-processing fix that keeps pure delays in filter conversion.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://github.com/rodrigo-arenas/Sklearn-genetic-opt/pull/454">sklearn-genetic-opt</a>
+                        </h3>
+                        <span>In review</span>
+                    </div>
+                    <p>Article on <a href="https://github.com/Dharun235/robot-sensor-selection">picking 4 of 24 robot
+                            sensors</a> with almost no loss in accuracy.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="publications">
+            <h2>Publications</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3><a href="https://doi.org/10.1109/INDICON63790.2024.10958541">SHWASI, a smart glove for sign language</a></h3>
+                        <span>IEEE INDICON, 2024</span>
+                    </div>
+                    <p>Conference paper on a flex-sensor glove that turns finger-spelling into text and speech. <a href="https://github.com/Dharun235/SHWASI">Code</a></p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://doi.org/10.17632/mn9z4xt7tr.2">SHWASI fingerspelling dataset</a></h3>
+                        <span>Mendeley Data, 2026</span>
+                    </div>
+                    <p>The flex-sensor recordings, open for others to use.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="MasterThesisReport.pdf">Welding features for adaptive control</a></h3>
+                        <span>Master’s thesis, Chalmers, 2026</span>
+                    </div>
+                    <p>Image-based analysis and estimation, written with ESAB.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="competitions" data-view="publications">
+            <h2>Competitions</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>Einride × Chalmers AI Society</h3>
+                        <span>Second place, Nov 2026</span>
+                    </div>
+                    <p>Autonomous mini-truck challenge, four teams driving in one arena.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://luma.com/gcs1q4bc">NVIDIA × CAIS × Zenseact</a></h3>
+                        <span>Best business idea, May 2026</span>
+                    </div>
+                    <p>A home renovation assistant built on OpenClaw.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Hackathons for fun</h3>
+                        <span>2026</span>
+                    </div>
+                    <p>Wildlife cameras at <a href="https://github.com/Dharun235/trailscope">Gothenburg Fixathon</a>, electron microscopy at <a href="https://github.com/Dharun235/mic-hackathon-team3-basement-membrane">ML for Microscopy</a>, and voice AI with <a href="https://devpost.com/software/motodesk">Twilio</a>.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="volunteering" data-view="publications">
+            <h2>Volunteering</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>Program Ambassador, Chalmers</h3>
+                        <span>Sep 2024 to Nov 2025</span>
+                    </div>
+                    <p>Told future students what the programme and life in Gothenburg are really like.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Corporate Host, CHARM</h3>
+                        <span>Feb 2025</span>
+                    </div>
+                    <p>Looked after 10 companies at one of Scandinavia’s largest student job fairs.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3><a href="https://www.amrita.edu/school/sustainable-futures/academics/live-in-labs/">Live-in-Labs, India</a></h3>
+                        <span>2024</span>
+                    </div>
+                    <p>Worked on water filtration with a village in Uttarakhand. One of 80 picked from over 2,000 applicants.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="about">
+            <h2>About</h2>
+            <div class="about">
+                <img src="media/portrait.webp" width="512" height="512" loading="lazy" alt="Dharunkumar Senthilkumar">
+                <div>
+                    <p>I like problems where a model has to survive contact with the real world: noisy cameras, few labels,
+                        hardware that moves. I’m closer to application than pure research.</p>
+                    <p>I’m an INTJ, and it shows. I think a problem through quietly, make a plan, then build and measure
+                        until it holds.</p>
+                    <p>I work mostly in Python and C++ with PyTorch, OpenCV, ROS 2, MuJoCo and Docker.</p>
+                    <p>Away from the screen I train Swedish jiu-jitsu. I’m currently reading <cite>Pick a Colour</cite> by
+                        Souvankham Thammavongsa.</p>
+                </div>
+            </div>
+        </section>
     </main>
-
-    <!-- Full list of sections. -->
-    <nav class="index" id="index" hidden aria-label="All sections">
-        <ol class="index-list" id="indexList"></ol>
-    </nav>
-
-    <noscript>
-        <p class="noscript">The 3D lab needs JavaScript. Read everything on one page in the
-            <a href="cv.html">plain CV view</a>.</p>
-    </noscript>
 </body>
 
 </html>
