@@ -137,6 +137,7 @@ section:not(.on) { display: none; }
     [data-view="now"] body { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; }
     [data-view="now"] section { padding-bottom: clamp(1rem, 7dvh, 5rem); }
     [data-view="now"] h2 { margin-bottom: 1.5rem; font-size: 1.75rem; }
+    [data-view="now"] .legs { transform: scaleY(2.6); transform-origin: 0 424px; }
 }
 
 /* Small laptops: tighten the start page so it still fits */
@@ -167,6 +168,8 @@ section:not(.on) { display: none; }
 
 @media (max-width: 34rem) {
     .projects, .more { grid-template-columns: 1fr; }
-    .table { width: calc(100% - 1rem); margin-inline: .5rem; aspect-ratio: 1100 / 442; }
-    .table text { font-size: 34px; }
+    .table { width: calc(100% - 1rem); margin-inline: .5rem; aspect-ratio: 1100 / 474; }
+    .table text { font-size: 31px; transform: translateY(8px); }
+    .table .apron { height: 84px; }
+    .table .legs { transform: translateY(22px); }
 }
